@@ -18,7 +18,7 @@ GitHub Pages settings: Source = GitHub Actions. If needed, manually run the Veri
 
 - Every push to this portfolio repository's main branch automatically builds, checks and deploys the English and German site.
 - The scheduled daily rebuild at 23:00 Europe/Berlin refreshes repository activity from the GitHub API. It does not rewrite descriptions or infer project completion.
-- For a new project or milestone, edit projects.json (both en and de), set a curated status, and add any approved images under site/assets/projects/. New projects also need a visual definition in scripts/build.py and an updated expected page count in scripts/check.py. The build generates the project detail pages from the data.
+- For a new project or milestone, edit projects.json (both en and de), set a curated status, and add any approved images under site/assets/projects/. New projects also need a visual definition in scripts/build.py ; scripts/check.py derives the expected pages from projects.json. The build generates the project detail pages from the data.
 - Update experience.json, education.json or skills.json for career, academic or skills changes.
 - Private repository activity can be fetched server-side for explicitly enrolled active projects using the optional read-only Actions secret described below. Share only approved descriptions, screenshots and verified results. Never publish private source, tokens or confidential employer data.
 - Use the workflow's manual dispatch for an on-demand refresh. Check the Actions deployment result before sharing newly updated content.

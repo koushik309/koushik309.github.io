@@ -14,7 +14,13 @@ class Page(HTMLParser):
 pages={}
 for f in S.rglob('*.html'):
  p=Page();p.feed(f.read_text(encoding='utf8'));assert p.lang in ['en','de'] and p.title and 'main' in p.ids,f;pages[f.resolve()]=p
-assert len(pages)==20,len(pages)
+import json
+projects=json.loads((S.parent/'projects.json').read_text(encoding='utf8'))
+expected={S/'index.html',S/'de/index.html'}
+for project in projects:
+ for prefix in ('','de/'):
+  expected.add(S/prefix/'projects'/f'{project["id"]}.html')
+assert set(pages)=={f.resolve() for f in expected},(len(pages),len(expected))
 for f,p in pages.items():
  for ref in p.refs:
   u=urlsplit(ref)

@@ -128,24 +128,30 @@
     "featured": true,
     "stack": [
       "Local LLM",
+      "Ollama / llama.cpp",
+      "Python",
+      "FastAPI",
+      "PWA",
       "RAG",
       "Voice",
-      "Agents",
-      "Evaluation"
+      "Tool agents",
+      "WSL2",
+      "Docker",
+      "Security & rollback"
     ],
     "en": {
-      "summary": "Planned privacy-focused assistant with voice interaction, tool use and a personal teaching module.",
-      "problem": "Explore a local-first assistant that can help with everyday tasks and learning without requiring a paid model API.",
-      "approach": "Proposed: voice or text interface → agent orchestrator → local language model, retrieval and permission-scoped tools. Keep personal data local by default.",
-      "quality": "Planned evaluation: task success, retrieval relevance, latency, unsafe tool calls and fallback behaviour. No completed implementation or benchmark is claimed.",
-      "next": "Define a small user workflow, choose a model for available hardware and implement an end-to-end prototype."
+      "summary": "Planned local-first, voice-controlled personal AI assistant for engineering, research and learning, with ConceptAI as its teaching module.",
+      "problem": "Technical work is fragmented across IDEs, terminals, documentation, research papers and learning tools. The goal is to reduce repetitive work and context switching, while keeping personal data and project files under the user's control and avoiding dependence on paid model APIs.",
+      "approach": "Build a self-hosted assistant on the RTX 5080 laptop: a browser/PWA interface with push-to-talk, speech recognition and a female synthesized voice; a local open-source LLM via Ollama or llama.cpp; FastAPI and a permission-scoped agent layer for coding, Git, tests, research and ROS 2 simulation. Use local retrieval and persistent memory for context. ConceptAI will teach PDFs with citations, adaptive explanations, prerequisites and voice interruption/resumption. Optional Telegram access, sandboxed tools, explicit approvals for sensitive actions, vulnerability checks, backups and rollback are planned. Start with a small end-to-end MVP before extending models and agents.",
+      "quality": "Planned evaluation: task completion, grounded citations, retrieval relevance, latency, permission enforcement, rollback and regression tests. No finished assistant or measured benchmark is claimed.",
+      "next": "Deliver a local voice/text MVP and one bounded engineering workflow; then add ConceptAI document teaching, remote access and security/update validation."
     },
     "de": {
-      "summary": "Geplanter lokaler KI-Assistent mit Spracheingabe, Werkzeugen und persönlichem Lernmodul.",
-      "problem": "Einen lokalen Assistenten für Alltag und Lernen ohne kostenpflichtige Modell-API untersuchen.",
-      "approach": "Geplant: Sprach- oder Texteingabe → Agentensteuerung → lokales Sprachmodell, Retrieval und Werkzeuge mit begrenzten Berechtigungen.",
-      "quality": "Geplante Bewertung: Aufgabenerfolg, Retrieval-Relevanz, Latenz, unsichere Werkzeugaufrufe und Fehlerbehandlung. Noch keine abgeschlossene Implementierung oder Messwerte.",
-      "next": "Einen kleinen Anwendungsfall definieren, ein Modell für die verfügbare Hardware auswählen und einen Prototyp implementieren."
+      "summary": "Geplanter lokaler, sprachgesteuerter KI-Assistent für Engineering, Recherche und Lernen mit ConceptAI als Lernmodul.",
+      "problem": "Technische Arbeit verteilt sich auf IDEs, Terminals, Dokumentation, Fachartikel und Lernwerkzeuge. Ziel ist es, Routineaufgaben und Kontextwechsel zu reduzieren, persönliche Daten und Projektdateien unter eigener Kontrolle zu halten und nicht von kostenpflichtigen Modell-APIs abhängig zu sein.",
+      "approach": "Einen selbst gehosteten Assistenten auf dem RTX-5080-Laptop entwickeln: Browser/PWA mit Push-to-Talk, Spracherkennung und weiblicher synthetischer Stimme; lokales Open-Source-LLM über Ollama oder llama.cpp; FastAPI und Agenten mit begrenzten Berechtigungen für Code, Git, Tests, Recherche und ROS-2-Simulation. Lokales Retrieval und persistenter Speicher liefern Kontext. ConceptAI soll PDFs mit Quellenangaben, adaptiven Erklärungen, Grundlagen und Sprachunterbrechung/Fortsetzung vermitteln. Optionaler Telegram-Zugriff, isolierte Werkzeuge, Freigaben für sensible Aktionen, Schwachstellenprüfungen, Backups und Rollback sind geplant. Zunächst einen kleinen End-to-End-MVP entwickeln.",
+      "quality": "Geplante Bewertung: Aufgabenerfolg, Quellenbezug, Retrieval-Relevanz, Latenz, Berechtigungen, Rollback und Regressionstests. Kein fertiger Assistent oder gemessener Benchmark wird behauptet.",
+      "next": "Lokalen Sprach-/Text-MVP und einen begrenzten Engineering-Workflow umsetzen; anschließend ConceptAI-Dokumentlernen, Fernzugriff und Sicherheits-/Updatevalidierung ergänzen."
     }
   },
   {
@@ -261,6 +267,218 @@
       "approach": "ImageFolder-Datensätze werden auf 224×224 transformiert und über Residualblöcke, Pooling, Klassifikation, Kreuzentropie und SGD verarbeitet. Ein separates Skript untersucht ResNet152-Inferenz.",
       "quality": "Nur Quellcode-Prototyp. Datensätze und Gewichte fehlen; der Inferenzpfad benötigt Korrekturen. Keine bestätigte Genauigkeit oder End-to-End-Trainingsausführung.",
       "next": "Dokumentierter Lernstand; keine weitere Entwicklung in diesem Umfang geplant."
+    }
+  },
+  {
+    "id": "adaptive-copter",
+    "name": "Adaptive Copter Navigation",
+    "repo": "adaptive-copter-navigation",
+    "private": true,
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2",
+      "Python",
+      "Gazebo",
+      "IMU",
+      "GNSS",
+      "LiDAR",
+      "EKF",
+      "Dead reckoning"
+    ],
+    "en": {
+      "summary": "Simulation-only extension of an existing adaptive multicopter navigation project, focused on degraded sensors and GPS outages.",
+      "problem": "Aerial navigation can become unreliable when GPS, inertial or other sensor measurements are missing, noisy or inconsistent. Dead reckoning alone accumulates drift.",
+      "approach": "Use an existing coaxial or quadrotor simulation model rather than designing hardware. Combine timestamped IMU, GNSS, barometer, odometry and optional LiDAR observations with state estimation, sensor-health monitoring and controlled fallback. Test simulated dropouts and recovery; compare drift against simulator ground truth.",
+      "quality": "Existing repository work is not a claim of completed system-level navigation. The planned extension will use synthetic faults, position error, uncertainty and recovery metrics. Simulation only.",
+      "next": "Establish a reproducible baseline, then implement and test fault-aware estimation and short-term dead reckoning."
+    },
+    "de": {
+      "summary": "Geplante Erweiterung eines bestehenden Multicopter-Navigationsprojekts in Simulationen mit fehlerhaften Sensoren und GPS-Ausfällen.",
+      "problem": "Fehlende, verrauschte oder widersprüchliche Messungen können die Navigation beeinträchtigen. Koppelnavigation allein führt zu zunehmendem Drift.",
+      "approach": "Ein vorhandenes Koaxial- oder Quadrotor-Simulationsmodell nutzen. Zeitgestempelte IMU-, GNSS-, Barometer-, Odometrie- und optionale LiDAR-Daten mit Zustandsschätzung, Sensorüberwachung und kontrolliertem Fallback kombinieren. Ausfälle und Erholung simulieren und mit Referenzdaten vergleichen.",
+      "quality": "Vorhandener Code ist kein Nachweis einer abgeschlossenen Systemnavigation. Geplant sind künstliche Sensorfehler, Positionsfehler, Unsicherheit und Erholungsmetriken. Nur Simulation.",
+      "next": "Reproduzierbare Basis schaffen und anschließend fehlerbewusste Zustandsschätzung sowie kurzfristige Koppelnavigation testen."
+    }
+  },
+  {
+    "id": "underwater-navigation",
+    "name": "Underwater Robot Navigation",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2",
+      "Gazebo",
+      "IMU",
+      "DVL",
+      "Depth sensor",
+      "Sonar",
+      "Sensor fusion"
+    ],
+    "en": {
+      "summary": "Planned underwater simulation for GPS-denied navigation, obstacle avoidance and path following.",
+      "problem": "Satellite positioning is unavailable underwater, and currents, sensor drift and imperfect observations can affect position estimates.",
+      "approach": "Adapt the shared navigation concepts to a simulated underwater vehicle with IMU, depth measurements, simulated DVL/odometry and sonar-like range observations. Estimate state and uncertainty, follow predefined paths and compare with simulator ground truth under simulated currents and dropouts.",
+      "quality": "Proposed scenarios and metrics only: trajectory error, drift, obstacle clearance and sensor recovery. No hardware or field testing is claimed.",
+      "next": "Choose a compatible underwater simulation model and establish a basic sensor/odometry test scene."
+    },
+    "de": {
+      "summary": "Geplante Unterwassersimulation für Navigation ohne GPS, Hindernisvermeidung und Pfadverfolgung.",
+      "problem": "Unter Wasser steht keine Satellitenpositionierung zur Verfügung; Strömungen, Sensordrift und unvollständige Messungen beeinflussen die Zustandsschätzung.",
+      "approach": "Gemeinsame Navigationskonzepte auf ein simuliertes Unterwasserfahrzeug mit IMU, Tiefensensor, simuliertem DVL/Odometrie und sonarähnlichen Abstandsdaten übertragen. Zustand und Unsicherheit schätzen, Pfade verfolgen und mit Simulationsreferenzdaten vergleichen.",
+      "quality": "Nur geplante Szenarien und Metriken: Pfadfehler, Drift, Hindernisabstand und Sensorerholung. Keine Hardware- oder Feldtests.",
+      "next": "Passendes Unterwassermodell auswählen und eine grundlegende Sensor-/Odometrie-Testszene erstellen."
+    }
+  },
+  {
+    "id": "mars-navigation",
+    "name": "Mars-Analogue Robot Navigation",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2",
+      "Gazebo",
+      "Visual odometry",
+      "SLAM",
+      "IMU",
+      "Terrain simulation"
+    ],
+    "en": {
+      "summary": "Planned Mars-inspired terrain simulation for autonomous navigation without GNSS.",
+      "problem": "Unstructured terrain, limited absolute positioning and changing visibility make localization and path planning challenging.",
+      "approach": "Create a Mars-analogue simulation scene, use an existing robot model, combine visual/inertial odometry and terrain perception, and evaluate localization and navigation against simulator ground truth. Environment parameters are simulated assumptions, not validated Mars conditions.",
+      "quality": "Planned evaluation includes localization drift, route completion and obstacle handling. No real planetary deployment or flight-qualified software is claimed.",
+      "next": "Select terrain assets and a robot model, then build a reproducible GNSS-denied baseline."
+    },
+    "de": {
+      "summary": "Geplante marsähnliche Geländesimulation für autonome Navigation ohne GNSS.",
+      "problem": "Unstrukturiertes Gelände, begrenzte absolute Positionsdaten und wechselnde Sicht erschweren Lokalisierung und Pfadplanung.",
+      "approach": "Eine marsähnliche Simulationsszene mit vorhandenem Robotermodell aufbauen, visuell-inertiale Odometrie und Gelände-Wahrnehmung kombinieren und die Navigation mit Simulationsreferenzdaten vergleichen. Umgebungsparameter sind angenommene Simulationswerte.",
+      "quality": "Geplant sind Messungen von Lokalisierungsdrift, Pfaderfolg und Hindernisbehandlung. Keine reale planetare Mission oder qualifizierte Flugsoftware.",
+      "next": "Gelände und Robotermodell auswählen und eine reproduzierbare Basis ohne GNSS aufbauen."
+    }
+  },
+  {
+    "id": "lidar-camera-perception",
+    "name": "3D LiDAR–Camera Perception",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2 Jazzy",
+      "KITTI",
+      "OpenCV",
+      "Open3D",
+      "YOLO",
+      "ONNX Runtime",
+      "RViz2",
+      "BEV"
+    ],
+    "en": {
+      "summary": "Planned real-time 3D perception pipeline inspired by LiDAR-camera fusion research and KITTI demonstrations.",
+      "problem": "Camera images provide semantic information while point clouds provide geometry; calibration, synchronization and processing latency complicate combining them.",
+      "approach": "Start with recorded KITTI-like data or simulated synchronized topics. Calibrate and transform point clouds, perform ground segmentation and 2D/3D association, and visualize detections in RViz2 and bird's-eye view. Evaluate optional ONNX/GPU acceleration against a CPU baseline.",
+      "quality": "Planned evaluation: alignment, detection metrics on labelled data, throughput and end-to-end latency. No measured real-time performance is claimed.",
+      "next": "Implement dataset playback, calibration checks and a simple reproducible fusion baseline."
+    },
+    "de": {
+      "summary": "Geplante Echtzeit-3D-Wahrnehmungspipeline, inspiriert durch LiDAR-Kamera-Fusionsforschung und KITTI-Demos.",
+      "problem": "Kameras liefern semantische Informationen und Punktwolken Geometrie; Kalibrierung, Synchronisation und Latenz erschweren die Kombination.",
+      "approach": "Mit aufgezeichneten KITTI-ähnlichen Daten oder synchronisierten Simulationstopics beginnen. Punktwolken kalibrieren und transformieren, Boden segmentieren, 2D-/3D-Daten zuordnen und Detektionen in RViz2 und Vogelperspektive visualisieren. Optionale ONNX-/GPU-Beschleunigung mit CPU-Basis vergleichen.",
+      "quality": "Geplante Bewertung: Ausrichtung, Detektionsmetriken auf annotierten Daten, Durchsatz und End-to-End-Latenz. Keine gemessene Echtzeitleistung.",
+      "next": "Datenwiedergabe, Kalibrierungsprüfungen und eine reproduzierbare Fusionsbasis implementieren."
+    }
+  },
+  {
+    "id": "ros-perception-toolkit",
+    "name": "Modular ROS 2 Perception & Navigation Toolkit",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2 Jazzy",
+      "Gazebo",
+      "Nav2",
+      "SLAM",
+      "URDF",
+      "Docker"
+    ],
+    "en": {
+      "summary": "Planned plug-and-play toolkit for reusable ROS 2 perception and navigation experiments.",
+      "problem": "Robotics experiments often duplicate sensor wiring, environment setup and navigation integration, making reproducibility difficult.",
+      "approach": "Provide modular ROS 2 interfaces, reusable sensor adapters, configurable Gazebo scenes and Nav2/SLAM integration, with container-based setup and simulation-only examples. Include maze navigation and dynamic obstacle scenarios as optional validation cases.",
+      "quality": "Planned validation: reproducible launches, topic compatibility, navigation success and regression tests. No existing completed toolkit is claimed.",
+      "next": "Define supported interfaces and create one reference simulation with reproducible launch instructions."
+    },
+    "de": {
+      "summary": "Geplantes modulares ROS-2-Toolkit für wiederverwendbare Wahrnehmungs- und Navigationsexperimente.",
+      "problem": "Robotikexperimente wiederholen häufig Sensorintegration, Umgebungsaufbau und Navigationseinbindung, was Reproduzierbarkeit erschwert.",
+      "approach": "Modulare ROS-2-Schnittstellen, wiederverwendbare Sensoradapter, konfigurierbare Gazebo-Szenen und Nav2-/SLAM-Integration mit containerbasierter Einrichtung und Simulationsbeispielen entwickeln. Labyrinthnavigation und dynamische Hindernisse als optionale Testfälle vorsehen.",
+      "quality": "Geplant sind reproduzierbare Starts, Topic-Kompatibilität, Navigationserfolg und Regressionstests. Kein fertiges Toolkit wird behauptet.",
+      "next": "Schnittstellen definieren und eine Referenzsimulation mit reproduzierbarer Startanleitung erstellen."
+    }
+  },
+  {
+    "id": "rips",
+    "name": "Robot Immune System (RIPS)",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2",
+      "DDS",
+      "SROS2",
+      "Gazebo",
+      "Observability",
+      "Fault injection",
+      "Runtime validation"
+    ],
+    "en": {
+      "summary": "Planned robot runtime reliability and protection prototype for detecting unexpected behavior in controlled ROS 2 simulation.",
+      "problem": "Software health alone may miss inconsistent sensor readings, unexpected publishers, disappearing nodes or violations of physical assumptions.",
+      "approach": "Build a passive observation agent that monitors ROS graph, timing, sensor consistency and process health. Use explainable invariants and simulated faults to flag anomalies, record incident evidence and evaluate operator-approved recovery or degraded modes in a sandbox. Start with benign reliability scenarios rather than autonomous security response.",
+      "quality": "Planned evaluation: false positives, detection latency, evidence completeness and safe recovery under injected simulation faults. Not a deployed protection or safety system.",
+      "next": "Create a passive monitor and reproducible Gazebo fault-injection scenarios."
+    },
+    "de": {
+      "summary": "Geplanter Prototyp zur Laufzeitzuverlässigkeit und Erkennung unerwarteten Verhaltens in kontrollierten ROS-2-Simulationen.",
+      "problem": "Reine Softwarezustandsprüfung kann widersprüchliche Sensordaten, unerwartete Publisher, verschwundene Nodes oder physikalische Inkonsistenzen übersehen.",
+      "approach": "Einen passiven Agenten für ROS-Graph, Zeitverhalten, Sensorkonsistenz und Prozesszustand entwickeln. Erklärbare Invarianten und simulierte Fehler zur Anomalieerkennung und Vorfallsdokumentation nutzen; freigegebene Wiederherstellung oder eingeschränkte Betriebsmodi isoliert testen.",
+      "quality": "Geplant sind Fehlalarme, Erkennungslatenz, Nachweisvollständigkeit und sichere Wiederherstellung bei simulierten Fehlern. Kein produktives Schutz- oder Sicherheitssystem.",
+      "next": "Passiven Monitor und reproduzierbare Gazebo-Fehlerszenarien erstellen."
+    }
+  },
+  {
+    "id": "robot-validation-next",
+    "name": "ROS 2 Robot Validation — Next Generation",
+    "category": "embedded",
+    "status": "planned",
+    "featured": false,
+    "stack": [
+      "ROS 2",
+      "ros2_control",
+      "Gazebo",
+      "rosbag2",
+      "Python",
+      "Metrics",
+      "CI/CD"
+    ],
+    "en": {
+      "summary": "Planned extension of the earlier ROS 2 robot validation prototype toward repeatable trajectory and controller tests.",
+      "problem": "Robotics regressions are difficult to diagnose without reproducible commanded motion, observed states, quantitative thresholds and comparable run artifacts.",
+      "approach": "Build on the orchestration prototype with YAML-defined trajectories, commanded/observed joint-state recording, RMSE and maximum-error calculation, settling-time checks, pass/fail thresholds and HTML/JSON reports. Extend to controller latency, replay and a second simulated robot only after the baseline is validated.",
+      "quality": "This is a future scope, separate from the closed public reference snapshot. No new passing trajectory or latency results are claimed.",
+      "next": "Implement and validate one trajectory-tracking scenario in a supported simulator; preserve existing behavior."
+    },
+    "de": {
+      "summary": "Geplante Erweiterung des früheren ROS-2-Validierungsprototyps für wiederholbare Trajektorien- und Reglertests.",
+      "problem": "Robotikregressionen sind ohne reproduzierbare Sollbewegungen, gemessene Zustände, quantitative Grenzwerte und vergleichbare Artefakte schwer zu analysieren.",
+      "approach": "Den Orchestrierungsprototyp um YAML-Trajektorien, Aufzeichnung von Soll-/Ist-Gelenkzuständen, RMSE, Maximalfehler, Einschwingzeit, Pass/Fail-Grenzwerte und HTML-/JSON-Berichte erweitern. Reglertlatenz, Replay und einen zweiten Simulationsroboter erst nach Validierung der Basis ergänzen.",
+      "quality": "Zukünftiger Umfang getrennt vom abgeschlossenen öffentlichen Referenzstand. Keine neuen erfolgreichen Trajektorien- oder Latenzmessungen.",
+      "next": "Ein Trajektorienverfolgungsszenario in einem unterstützten Simulator implementieren und validieren; bestehendes Verhalten erhalten."
     }
   }
 ]
