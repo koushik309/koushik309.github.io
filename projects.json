@@ -93,7 +93,7 @@
     "name": "Health Monitor Simulator",
     "repo": "Health-Monitor-Simulator",
     "category": "devops",
-    "status": "documented",
+    "status": "completed",
     "featured": true,
     "stack": [
       "Python",
@@ -106,14 +106,14 @@
       "problem": "Reproduce a networked health-monitoring setup in a controlled environment.",
       "approach": "Docker Compose connects two simulated systems: a configurable Flask health endpoint and a Python health-check client.",
       "quality": "The public README documents the component boundaries and configuration. No production reliability or test-coverage claim is made.",
-      "next": "Potential extensions: explicit failure injection, timeout scenarios and reproducible test reports."
+      "next": "Completed project scope; retained as a reference for future engineering work."
     },
     "de": {
       "summary": "Containerbasierte Simulation eines Health-Check-Clients und eines Support-Tool-Servers.",
       "problem": "Ein vernetztes Monitoring-System in einer kontrollierten Umgebung nachbilden.",
       "approach": "Docker Compose verbindet zwei simulierte Systeme: einen konfigurierbaren Flask-Endpunkt und einen Python-Client.",
       "quality": "Das öffentliche README dokumentiert Komponenten und Konfiguration. Aussagen zu produktiver Zuverlässigkeit oder Testabdeckung werden nicht getroffen.",
-      "next": "Mögliche Erweiterungen: Fehlerinjektion, Timeout-Szenarien und reproduzierbare Testberichte."
+      "next": "Projektumfang abgeschlossen; bleibt als Referenz für zukünftige Engineering-Projekte erhalten."
     }
   },
   {
@@ -149,7 +149,7 @@
     "name": "API Port Detector",
     "repo": "api-port-detector",
     "category": "devops",
-    "status": "documented",
+    "status": "completed",
     "featured": true,
     "stack": [
       "Python",
@@ -162,14 +162,14 @@
       "problem": "Identify active local services and distinguish likely REST endpoints during troubleshooting.",
       "approach": "Scan specified ports, identify associated processes and inspect HTTP responses for REST characteristics.",
       "quality": "README documents configurable port lists and platform requirements. Full functionality may require administrator privileges. No security-audit claim is made.",
-      "next": "Potential improvements: safe timeouts, mocked network tests and structured output."
+      "next": "Completed project scope; retained as a reference for future engineering work."
     },
     "de": {
       "summary": "Windows-Werkzeug zur Erkennung lokaler REST-API-Server und zugehöriger Prozesse.",
       "problem": "Aktive lokale Dienste und mögliche REST-Endpunkte bei der Fehlersuche erkennen.",
       "approach": "Definierte Ports prüfen, zugehörige Prozesse identifizieren und HTTP-Antworten analysieren.",
       "quality": "README dokumentiert konfigurierbare Portlisten und Plattformanforderungen. Für alle Funktionen können Administratorrechte erforderlich sein.",
-      "next": "Mögliche Verbesserungen: Timeouts, simulierte Netzwerktests und strukturierte Ausgaben."
+      "next": "Projektumfang abgeschlossen; bleibt als Referenz für zukünftige Engineering-Projekte erhalten."
     }
   },
   {

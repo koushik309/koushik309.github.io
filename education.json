@@ -1,0 +1,70 @@
+[
+  {
+    "id": "masters",
+    "institution": "Universität Siegen",
+    "location": {
+      "en": "Siegen, Germany",
+      "de": "Siegen, Deutschland"
+    },
+    "degree": {
+      "en": "M.Sc. Mechatronics",
+      "de": "M.Sc. Mechatronik"
+    },
+    "period": {
+      "en": "October 2020 – October 2024",
+      "de": "Oktober 2020 – Oktober 2024"
+    },
+    "grade": "1.7",
+    "thesis": {
+      "en": "Computer-vision algorithm for analysing plant growth using machine learning.",
+      "de": "Computer-Vision-Algorithmus zur Analyse des Pflanzenwachstums mithilfe von Machine Learning."
+    },
+    "areas": {
+      "en": [
+        "Mechatronics",
+        "Computer vision",
+        "Machine learning",
+        "Neural networks"
+      ],
+      "de": [
+        "Mechatronik",
+        "Computer Vision",
+        "Machine Learning",
+        "Neuronale Netze"
+      ]
+    }
+  },
+  {
+    "id": "bachelors",
+    "institution": "Vardhaman College of Engineering",
+    "location": {
+      "en": "Hyderabad, India",
+      "de": "Hyderabad, Indien"
+    },
+    "degree": {
+      "en": "B.Tech. Mechanical Engineering",
+      "de": "B.Tech. Maschinenbau"
+    },
+    "period": {
+      "en": "August 2015 – June 2019",
+      "de": "August 2015 – Juni 2019"
+    },
+    "grade": "1.3",
+    "thesis": {
+      "en": "Heat transfer in heat exchangers, including the effect of particle thickness.",
+      "de": "Wärmeübertragung in Wärmetauschern unter Berücksichtigung des Einflusses der Partikeldicke."
+    },
+    "areas": {
+      "en": [
+        "Mechanical engineering",
+        "Heat transfer",
+        "Thermal systems"
+      ],
+      "de": [
+        "Maschinenbau",
+        "Wärmeübertragung",
+        "Thermische Systeme"
+      ]
+    }
+  }
+]

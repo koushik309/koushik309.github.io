@@ -71,6 +71,16 @@ jobs:
                grep -Fq 'Generative AI &amp; AI-assisted engineering' /tmp/portfolio-en.html &&
                grep -Fq 'Testautomatisierung &amp; Qualitätssicherung' /tmp/portfolio-de.html &&
                grep -Fq 'class="experience-date"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="education"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="education"' /tmp/portfolio-de.html &&
+               grep -Fq 'M.Sc. Mechatronics' /tmp/portfolio-en.html &&
+               grep -Fq 'B.Tech. Mechanical Engineering' /tmp/portfolio-en.html &&
+               grep -Fq 'M.Sc. Mechatronik' /tmp/portfolio-de.html &&
+               grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&
+               curl -fsSL --max-time 20 "$base/projects/health-monitor.html?v=$GITHUB_SHA" -o /tmp/health-monitor.html &&
+               curl -fsSL --max-time 20 "$base/projects/api-port-detector.html?v=$GITHUB_SHA" -o /tmp/api-port-detector.html &&
+               grep -Fq 'class="status completed"' /tmp/health-monitor.html &&
+               grep -Fq 'class="status completed"' /tmp/api-port-detector.html &&
                curl -fsSL --max-time 20 "$base/assets/projects/adas-clear.webp?v=$GITHUB_SHA" -o /tmp/adas.webp &&
                curl -fsSL --max-time 20 "$base/assets/projects/localmedia-cassette.png?v=$GITHUB_SHA" -o /tmp/localmedia.png &&
                test -s /tmp/adas.webp && test -s /tmp/localmedia.png; then
