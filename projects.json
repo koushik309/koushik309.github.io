@@ -1,0 +1,246 @@
+[
+  {
+    "id": "mockmcqexam",
+    "name": "MockMCQExam",
+    "repo": "MockMCQExam",
+    "category": "software",
+    "status": "documented",
+    "featured": true,
+    "stack": [
+      "Android",
+      "Room",
+      "PDF parsing",
+      "GitHub Actions"
+    ],
+    "en": {
+      "summary": "Offline-first exam app that imports MCQ PDFs, saves answers and calculates scores.",
+      "problem": "Make PDF-based practice exams usable on mobile without relying on a server.",
+      "approach": "Document picker → text extraction and format-tolerant parser → Room persistence → exam UI, answer-key matching and scoring.",
+      "quality": "The repository describes unit tests, an automated Android build and APK checksum verification. Scanned-only PDFs are not supported in the documented first build.",
+      "next": "Validate additional PDF layouts and explore OCR as a separate feature."
+    },
+    "de": {
+      "summary": "Offlinefähige Prüfungs-App zum Import von Multiple-Choice-PDFs, Speichern von Antworten und Berechnen von Ergebnissen.",
+      "problem": "PDF-basierte Übungsprüfungen sollen mobil und ohne Server nutzbar sein.",
+      "approach": "Dateiauswahl → Textextraktion und flexibler Parser → Room-Datenbank → Prüfungsoberfläche und Auswertung.",
+      "quality": "Das Repository beschreibt Unit-Tests, automatisierte Android-Builds und APK-Prüfsummen. Reine Scan-PDFs werden im dokumentierten ersten Stand nicht unterstützt.",
+      "next": "Weitere PDF-Formate prüfen und OCR als separate Funktion untersuchen."
+    }
+  },
+  {
+    "id": "health-monitor",
+    "name": "Health Monitor Simulator",
+    "repo": "Health-Monitor-Simulator",
+    "category": "devops",
+    "status": "documented",
+    "featured": true,
+    "stack": [
+      "Python",
+      "Flask",
+      "Docker Compose",
+      "REST"
+    ],
+    "en": {
+      "summary": "Container-based simulation of a health-check client and support-tool server.",
+      "problem": "Reproduce a networked health-monitoring setup in a controlled environment.",
+      "approach": "Docker Compose connects two simulated systems: a configurable Flask health endpoint and a Python health-check client.",
+      "quality": "The public README documents the component boundaries and configuration. No production reliability or test-coverage claim is made.",
+      "next": "Potential extensions: explicit failure injection, timeout scenarios and reproducible test reports."
+    },
+    "de": {
+      "summary": "Containerbasierte Simulation eines Health-Check-Clients und eines Support-Tool-Servers.",
+      "problem": "Ein vernetztes Monitoring-System in einer kontrollierten Umgebung nachbilden.",
+      "approach": "Docker Compose verbindet zwei simulierte Systeme: einen konfigurierbaren Flask-Endpunkt und einen Python-Client.",
+      "quality": "Das öffentliche README dokumentiert Komponenten und Konfiguration. Aussagen zu produktiver Zuverlässigkeit oder Testabdeckung werden nicht getroffen.",
+      "next": "Mögliche Erweiterungen: Fehlerinjektion, Timeout-Szenarien und reproduzierbare Testberichte."
+    }
+  },
+  {
+    "id": "local-ai",
+    "name": "Local AI Assistant",
+    "category": "ai",
+    "status": "planned",
+    "featured": true,
+    "stack": [
+      "Local LLM",
+      "RAG",
+      "Voice",
+      "Agents",
+      "Evaluation"
+    ],
+    "en": {
+      "summary": "Planned privacy-focused assistant with voice interaction, tool use and a personal teaching module.",
+      "problem": "Explore a local-first assistant that can help with everyday tasks and learning without requiring a paid model API.",
+      "approach": "Proposed: voice or text interface → agent orchestrator → local language model, retrieval and permission-scoped tools. Keep personal data local by default.",
+      "quality": "Planned evaluation: task success, retrieval relevance, latency, unsafe tool calls and fallback behaviour. No completed implementation or benchmark is claimed.",
+      "next": "Define a small user workflow, choose a model for available hardware and implement an end-to-end prototype."
+    },
+    "de": {
+      "summary": "Geplanter lokaler KI-Assistent mit Spracheingabe, Werkzeugen und persönlichem Lernmodul.",
+      "problem": "Einen lokalen Assistenten für Alltag und Lernen ohne kostenpflichtige Modell-API untersuchen.",
+      "approach": "Geplant: Sprach- oder Texteingabe → Agentensteuerung → lokales Sprachmodell, Retrieval und Werkzeuge mit begrenzten Berechtigungen.",
+      "quality": "Geplante Bewertung: Aufgabenerfolg, Retrieval-Relevanz, Latenz, unsichere Werkzeugaufrufe und Fehlerbehandlung. Noch keine abgeschlossene Implementierung oder Messwerte.",
+      "next": "Einen kleinen Anwendungsfall definieren, ein Modell für die verfügbare Hardware auswählen und einen Prototyp implementieren."
+    }
+  },
+  {
+    "id": "localmedia",
+    "name": "LocalMedia",
+    "category": "software",
+    "status": "active",
+    "featured": true,
+    "stack": [
+      "Android",
+      "Media playback",
+      "Background tasks",
+      "CI/CD"
+    ],
+    "en": {
+      "summary": "Personal Android media application exploring local playback and background media workflows.",
+      "problem": "Provide a convenient way to manage and play media on a device.",
+      "approach": "The project explores a local media library, audio/video playback, background operations and automated Android builds.",
+      "quality": "Development is ongoing. Background reliability and media metadata persistence are areas of work. Source code is not published here.",
+      "next": "Improve background task handling and persistence; test supported media workflows on devices."
+    },
+    "de": {
+      "summary": "Persönliche Android-Medien-App für lokale Wiedergabe und Hintergrundprozesse.",
+      "problem": "Medien auf einem Gerät komfortabel verwalten und abspielen.",
+      "approach": "Das Projekt untersucht eine lokale Medienbibliothek, Audio-/Videowiedergabe, Hintergrundprozesse und automatisierte Android-Builds.",
+      "quality": "Die Entwicklung läuft. Zuverlässigkeit im Hintergrund und dauerhafte Metadaten sind Arbeitsschwerpunkte. Quellcode wird hier nicht veröffentlicht.",
+      "next": "Hintergrundprozesse und Persistenz verbessern sowie unterstützte Medienabläufe auf Geräten testen."
+    }
+  },
+  {
+    "id": "api-port-detector",
+    "name": "API Port Detector",
+    "repo": "api-port-detector",
+    "category": "devops",
+    "status": "documented",
+    "featured": true,
+    "stack": [
+      "Python",
+      "Windows",
+      "Networking",
+      "HTTP"
+    ],
+    "en": {
+      "summary": "Windows utility for detecting local REST API servers and their associated processes.",
+      "problem": "Identify active local services and distinguish likely REST endpoints during troubleshooting.",
+      "approach": "Scan specified ports, identify associated processes and inspect HTTP responses for REST characteristics.",
+      "quality": "README documents configurable port lists and platform requirements. Full functionality may require administrator privileges. No security-audit claim is made.",
+      "next": "Potential improvements: safe timeouts, mocked network tests and structured output."
+    },
+    "de": {
+      "summary": "Windows-Werkzeug zur Erkennung lokaler REST-API-Server und zugehöriger Prozesse.",
+      "problem": "Aktive lokale Dienste und mögliche REST-Endpunkte bei der Fehlersuche erkennen.",
+      "approach": "Definierte Ports prüfen, zugehörige Prozesse identifizieren und HTTP-Antworten analysieren.",
+      "quality": "README dokumentiert konfigurierbare Portlisten und Plattformanforderungen. Für alle Funktionen können Administratorrechte erforderlich sein.",
+      "next": "Mögliche Verbesserungen: Timeouts, simulierte Netzwerktests und strukturierte Ausgaben."
+    }
+  },
+  {
+    "id": "ros2-validation",
+    "name": "ROS2 Robot Validation",
+    "repo": "ros2-robot-validation",
+    "category": "embedded",
+    "status": "review",
+    "featured": true,
+    "stack": [
+      "ROS 2",
+      "Robotics"
+    ],
+    "en": {
+      "summary": "Public repository focused by name on robot validation; detailed scope awaits review.",
+      "problem": "Explore validation for robotic systems.",
+      "approach": "Repository available for inspection; implementation details are not asserted because a README was not available during review.",
+      "quality": "Test results and maturity have not been established.",
+      "next": "Document architecture, validation scenarios and reproducible test commands."
+    },
+    "de": {
+      "summary": "Öffentliches Repository zur Robotervalidierung; Details müssen noch geprüft werden.",
+      "problem": "Validierung für Robotersysteme untersuchen.",
+      "approach": "Das Repository ist einsehbar. Implementierungsdetails werden ohne verfügbares README nicht behauptet.",
+      "quality": "Testergebnisse und Reifegrad sind nicht festgestellt.",
+      "next": "Architektur, Validierungsszenarien und reproduzierbare Testbefehle dokumentieren."
+    }
+  },
+  {
+    "id": "pytest-automation",
+    "name": "Pytest Automation",
+    "repo": "pytest-automation",
+    "category": "devops",
+    "status": "review",
+    "featured": false,
+    "stack": [
+      "pytest",
+      "Test automation"
+    ],
+    "en": {
+      "summary": "Public repository named for pytest automation; scope and results await review.",
+      "problem": "Explore automated software testing.",
+      "approach": "Inspect the repository before drawing conclusions about the framework, fixtures or integration.",
+      "quality": "No verified coverage or execution result is claimed.",
+      "next": "Add a README, example test run and CI evidence."
+    },
+    "de": {
+      "summary": "Öffentliches Repository zur pytest-Automatisierung; Umfang und Ergebnisse müssen noch geprüft werden.",
+      "problem": "Automatisierte Softwaretests untersuchen.",
+      "approach": "Repository prüfen, bevor Aussagen zu Framework, Fixtures oder Integration getroffen werden.",
+      "quality": "Keine bestätigte Testabdeckung oder Ausführungsergebnisse.",
+      "next": "README, beispielhaften Testlauf und CI-Nachweis ergänzen."
+    }
+  },
+  {
+    "id": "resnet",
+    "name": "ResNet Image Classification",
+    "repo": "Resnet_christmas_img_classification",
+    "category": "ai",
+    "status": "review",
+    "featured": false,
+    "stack": [
+      "ResNet",
+      "Image classification"
+    ],
+    "en": {
+      "summary": "Image classification repository with ResNet in its name; training details await review.",
+      "problem": "Explore image classification with a residual network.",
+      "approach": "Model, data and training pipeline need documentation before they can be described reliably.",
+      "quality": "No accuracy or benchmark has been verified.",
+      "next": "Document dataset, training procedure and evaluation metrics."
+    },
+    "de": {
+      "summary": "Repository zur Bildklassifikation mit ResNet im Namen; Trainingsdetails müssen noch geprüft werden.",
+      "problem": "Bildklassifikation mit einem Residual Network untersuchen.",
+      "approach": "Modell, Daten und Trainingspipeline müssen noch dokumentiert werden.",
+      "quality": "Keine bestätigte Genauigkeit oder Benchmarks.",
+      "next": "Datensatz, Trainingsablauf und Bewertungsmetriken dokumentieren."
+    }
+  },
+  {
+    "id": "adas",
+    "name": "ROS-based ADAS",
+    "category": "embedded",
+    "status": "academic",
+    "featured": false,
+    "stack": [
+      "ROS",
+      "Computer vision",
+      "Sensors",
+      "Simulation"
+    ],
+    "en": {
+      "summary": "Academic project exploring lane identification, object detection and sensor processing in ROS simulation.",
+      "problem": "Explore perception components relevant to driver-assistance systems.",
+      "approach": "ROS-based simulation combines lane and object identification with sensor processing.",
+      "quality": "Academic scope only; not a production vehicle system or safety-certified implementation.",
+      "next": "Reconstruct a public demo with a documented dataset, simulation and evaluation."
+    },
+    "de": {
+      "summary": "Studienprojekt zur Spur- und Objekterkennung sowie Sensorverarbeitung in einer ROS-Simulation.",
+      "problem": "Wahrnehmungskomponenten für Fahrerassistenzsysteme untersuchen.",
+      "approach": "ROS-basierte Simulation verbindet Spur- und Objekterkennung mit Sensorverarbeitung.",
+      "quality": "Akademischer Umfang; kein produktives oder sicherheitszertifiziertes Fahrzeugsystem.",
+      "next": "Eine öffentliche Demo mit Datensatz, Simulation und Auswertung erstellen."
+    }
+  }
+]
