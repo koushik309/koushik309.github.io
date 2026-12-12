@@ -1,5 +1,66 @@
 [
   {
+    "id": "adas",
+    "name": "ROS-ADAS | Autonomous Driving Simulation",
+    "category": "embedded",
+    "status": "active",
+    "featured": true,
+    "stack": [
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "C++17",
+      "Python",
+      "OpenCV",
+      "LiDAR",
+      "GitHub Actions"
+    ],
+    "en": {
+      "summary": "A ROS 2 and Gazebo Harmonic simulation for camera-based lane detection, LiDAR obstacle warnings and range-triggered stopping, with C++ and Python implementations validated against actual simulated sensors.",
+      "problem": "Create a reproducible driver-assistance simulation with a complete local road scene, camera, LiDAR and measurable motion and stopping behavior. Adapted from Viplav Setia’s original open-source ROS 2 ADAS demo.",
+      "approach": "Camera images cross the ROS/Gazebo bridge and pass through bright lane-marking selection, grayscale conversion, blur, Canny edges, ROI masking, Hough segments and boundary fitting. Forward LiDAR scans feed a range adapter, warning and stop decisions, and a velocity gate. The gate blocks motion for close obstacles, invalid or stale range data and expired commands. The scene includes seven local models and a world; no external model downloads are required.",
+      "quality": "Both C++ and Python passed the Gazebo Harmonic integration workflow on 12 December 2026, including SDF validation and real simulated camera, LiDAR, lane detection, driving and stopping checks. Recorded Python evidence: 21/21 sampled lane rows aligned on each side; 95th-percentile alignment errors of 0.5 px (left) and 2.5 px (right). At 4.500 m the warning appeared without a stop request. The stop zone was detected at 3.406 m; during a 1-second simulation-time hold, all 48 drive commands were zero despite continued forward requests, with 0.000 m odometry displacement. These results describe one controlled straight-road scenario, not road-ready safety performance. No automatic steering or object classification is implemented.",
+      "next": "Extend the controlled test scenarios to curved roads, different lighting, moving obstacles and more sensor failure conditions; continue documenting reproducible results. The private repository contains the detailed walkthrough and evidence."
+    },
+    "de": {
+      "summary": "ROS-2- und Gazebo-Harmonic-Simulation zur kamerabasierten Spurerkennung, LiDAR-Abstandswarnung und abstandsabhängigen Stoppsteuerung. C++ und Python wurden mit realen Simulationssensordaten validiert.",
+      "problem": "Eine reproduzierbare Fahrerassistenz-Simulation mit vollständiger lokaler Straßenszene, Kamera, LiDAR und messbarem Fahr- und Stoppverhalten entwickeln. Grundlage ist die ursprüngliche Open-Source-Demo von Viplav Setia.",
+      "approach": "Kamerabilder werden über die ROS/Gazebo-Bridge übertragen. Helle Fahrbahnmarkierungen werden ausgewählt und mittels Graustufen, Glättung, Canny-Kanten, ROI-Maske, Hough-Transformation und Linienanpassung verarbeitet. Vorwärtsgerichtete LiDAR-Scans liefern Abstandsdaten für Warnung, Stoppentscheidung und Geschwindigkeitsfreigabe. Bei nahen Hindernissen, ungültigen oder veralteten Abstandsdaten und abgelaufenen Fahrbefehlen wird die Bewegung blockiert. Sieben lokale Modelle und eine Welt sind ohne externe Modell-Downloads verfügbar.",
+      "quality": "Am 12. Dezember 2026 bestanden beide Implementierungen (C++ und Python) die Gazebo-Harmonic-Integrationstests einschließlich SDF-Validierung sowie Kamera-, LiDAR-, Spur-, Fahr- und Stopptests. Python-Messwerte: 21/21 untersuchte Bildzeilen je Spurseite korrekt ausgerichtet; 95. Perzentil des Ausrichtungsfehlers links 0,5 px, rechts 2,5 px. Bei 4,500 m erschien die Warnung ohne Stoppanforderung. Die Stoppzone wurde bei 3,406 m erkannt. Während einer simulierten Sekunde blieben trotz fortgesetzter Fahranforderungen alle 48 Antriebsbefehle bei null; Odometrieverschiebung 0,000 m. Die Ergebnisse gelten für ein kontrolliertes gerades Straßenszenario, nicht für den realen Straßenverkehr. Keine automatische Lenkung oder Objektklassifizierung.",
+      "next": "Tests auf Kurven, unterschiedliche Beleuchtung, bewegte Hindernisse und weitere Sensorfehler ausweiten. Das private Repository enthält die ausführliche Dokumentation und Messnachweise."
+    },
+    "repo": "ROS-ADAS",
+    "private": true
+  },
+  {
+    "id": "localmedia",
+    "name": "LocalMedia",
+    "category": "software",
+    "status": "active",
+    "featured": true,
+    "stack": [
+      "Android",
+      "Media playback",
+      "Background tasks",
+      "CI/CD"
+    ],
+    "en": {
+      "summary": "Personal Android media application exploring local playback and background media workflows.",
+      "problem": "Provide a convenient way to manage and play media on a device.",
+      "approach": "The project explores a local media library, audio/video playback, background operations and automated Android builds.",
+      "quality": "Development is ongoing. Background reliability and media metadata persistence are areas of work. The linked source repository is private and requires authorization.",
+      "next": "Improve background task handling and persistence; test supported media workflows on devices."
+    },
+    "de": {
+      "summary": "Persönliche Android-Medien-App für lokale Wiedergabe und Hintergrundprozesse.",
+      "problem": "Medien auf einem Gerät komfortabel verwalten und abspielen.",
+      "approach": "Das Projekt untersucht eine lokale Medienbibliothek, Audio-/Videowiedergabe, Hintergrundprozesse und automatisierte Android-Builds.",
+      "quality": "Die Entwicklung läuft. Zuverlässigkeit im Hintergrund und dauerhafte Metadaten sind Arbeitsschwerpunkte. Das verlinkte Quellcode-Repository ist privat; Zugriff erforderlich.",
+      "next": "Hintergrundprozesse und Persistenz verbessern sowie unterstützte Medienabläufe auf Geräten testen."
+    },
+    "repo": "LocalMedia",
+    "private": true
+  },
+  {
     "id": "mockmcqexam",
     "name": "MockMCQExam",
     "repo": "MockMCQExam",
@@ -81,33 +142,6 @@
       "approach": "Geplant: Sprach- oder Texteingabe → Agentensteuerung → lokales Sprachmodell, Retrieval und Werkzeuge mit begrenzten Berechtigungen.",
       "quality": "Geplante Bewertung: Aufgabenerfolg, Retrieval-Relevanz, Latenz, unsichere Werkzeugaufrufe und Fehlerbehandlung. Noch keine abgeschlossene Implementierung oder Messwerte.",
       "next": "Einen kleinen Anwendungsfall definieren, ein Modell für die verfügbare Hardware auswählen und einen Prototyp implementieren."
-    }
-  },
-  {
-    "id": "localmedia",
-    "name": "LocalMedia",
-    "category": "software",
-    "status": "active",
-    "featured": true,
-    "stack": [
-      "Android",
-      "Media playback",
-      "Background tasks",
-      "CI/CD"
-    ],
-    "en": {
-      "summary": "Personal Android media application exploring local playback and background media workflows.",
-      "problem": "Provide a convenient way to manage and play media on a device.",
-      "approach": "The project explores a local media library, audio/video playback, background operations and automated Android builds.",
-      "quality": "Development is ongoing. Background reliability and media metadata persistence are areas of work. Source code is not published here.",
-      "next": "Improve background task handling and persistence; test supported media workflows on devices."
-    },
-    "de": {
-      "summary": "Persönliche Android-Medien-App für lokale Wiedergabe und Hintergrundprozesse.",
-      "problem": "Medien auf einem Gerät komfortabel verwalten und abspielen.",
-      "approach": "Das Projekt untersucht eine lokale Medienbibliothek, Audio-/Videowiedergabe, Hintergrundprozesse und automatisierte Android-Builds.",
-      "quality": "Die Entwicklung läuft. Zuverlässigkeit im Hintergrund und dauerhafte Metadaten sind Arbeitsschwerpunkte. Quellcode wird hier nicht veröffentlicht.",
-      "next": "Hintergrundprozesse und Persistenz verbessern sowie unterstützte Medienabläufe auf Geräten testen."
     }
   },
   {
@@ -215,35 +249,5 @@
       "quality": "Keine bestätigte Genauigkeit oder Benchmarks.",
       "next": "Datensatz, Trainingsablauf und Bewertungsmetriken dokumentieren."
     }
-  },
-  {
-    "id": "adas",
-    "name": "ROS-ADAS | Camera & Range Processing",
-    "category": "embedded",
-    "status": "active",
-    "featured": true,
-    "stack": [
-      "ROS 2 Jazzy",
-      "C++17",
-      "Python",
-      "OpenCV",
-      "GitHub Actions"
-    ],
-    "en": {
-      "summary": "Simulation-only modernization of a ROS 2 ADAS demo, with camera lane detection, range-based stop requests and parallel C++ and Python implementations.",
-      "problem": "Explore driver-assistance perception and verification using reproducible synthetic sensor inputs. Adapted from the original open-source ROS 2 demo by Viplav Setia; the upstream implementation is not claimed as original work.",
-      "approach": "Camera frames pass through grayscale, Canny edges, region-of-interest masking, Hough line detection, boundary fitting, vanishing-point classification and annotation. A separate range callback requests zero velocity at a configurable threshold. Both languages use equivalent processing functions.",
-      "quality": "GitHub Actions is configured to build C++ nodes, run function tests in C++ and Python, and check ROS topic behavior with synthetic messages. Test execution status is not asserted here. Simulation-only; not safety-certified and not intended for real vehicle control. Source is private; repository access is required.",
-      "next": "Validate automated results, port the retained legacy simulator assets to modern Gazebo and document reproducible scenarios."
-    },
-    "de": {
-      "summary": "Modernisierung einer ROS-2-ADAS-Demo für Simulationen mit kamerabasierter Spurerkennung, abstandsabhängigen Stoppanforderungen und Implementierungen in C++ und Python.",
-      "problem": "Fahrerassistenz-Wahrnehmung und Verifikation anhand reproduzierbarer synthetischer Sensordaten untersuchen. Grundlage ist die ursprüngliche Open-Source-Demo von Viplav Setia; deren Implementierung wird nicht als eigene Urheberschaft dargestellt.",
-      "approach": "Kamerabilder werden über Graustufen, Canny-Kanten, ROI-Maske, Hough-Transformation, Linienanpassung und Fluchtpunktklassifikation verarbeitet. Ein separater Abstands-Callback fordert bei einem konfigurierbaren Grenzwert einen Stopp an. Beide Sprachen verwenden vergleichbare Verarbeitungsfunktionen.",
-      "quality": "GitHub Actions ist für C++-Builds, Funktionstests in C++ und Python sowie ROS-Topic-Tests mit synthetischen Nachrichten eingerichtet. Ein erfolgreicher Testlauf wird hier nicht behauptet. Nur für Simulationen, nicht sicherheitszertifiziert und nicht für reale Fahrzeugsteuerung. Das Repository ist privat; Zugriff erforderlich.",
-      "next": "Automatisierte Testergebnisse prüfen, die alten Simulator-Dateien auf modernes Gazebo portieren und reproduzierbare Szenarien dokumentieren."
-    },
-    "repo": "ROS-ADAS",
-    "private": true
   }
 ]

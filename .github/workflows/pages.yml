@@ -48,7 +48,14 @@ jobs:
                curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/de/?v=$GITHUB_SHA" -o /tmp/portfolio-de.html &&
                grep -q 'KV<span>.</span>engineering' /tmp/portfolio-en.html &&
                grep -q 'Selected engineering work' /tmp/portfolio-en.html &&
-               grep -q 'Ausgewählte Projekte' /tmp/portfolio-de.html; then
+               grep -q 'Ausgewählte Projekte' /tmp/portfolio-de.html &&
+               grep -q 'Design. Build. Automate. Validate.' /tmp/portfolio-en.html &&
+               grep -Fq 'mailto:koushikvarma9999@gmail.com' /tmp/portfolio-en.html &&
+               grep -Fq 'mailto:koushikvarma9999@gmail.com' /tmp/portfolio-de.html &&
+               grep -Fq 'https://github.com/koushik309/LocalMedia' /tmp/portfolio-en.html &&
+               grep -Fq 'https://github.com/koushik309/ROS-ADAS' /tmp/portfolio-en.html &&
+               curl -fsSL --max-time 20 "$base/projects/adas.html?v=$GITHUB_SHA" -o /tmp/portfolio-adas.html &&
+               grep -Fq 'all 48 drive commands were zero' /tmp/portfolio-adas.html; then
               echo "Verified public English and German portfolio pages"
               exit 0
             fi

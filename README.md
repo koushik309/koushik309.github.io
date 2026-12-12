@@ -10,6 +10,6 @@ Bilingual static engineering portfolio. No runtime dependencies, trackers or pai
 - Preview: `python -m http.server 8000 --directory site`
 - GitHub Actions builds and deploys on main pushes and weekly metadata refreshes.
 
-Only curated public repositories are linked. Private source code, employer-confidential data, contact details and CV PDFs are not published. Status is manually maintained, and planned features are not represented as completed work. Additional learning repository links do not establish authorship. Review all public-facing content before use in applications.
+Curated public repositories and explicitly requested private repository links are included. Private source code, employer-confidential data and CV PDFs are not published. The owner-requested professional contact email is displayed publicly. Status is manually maintained, and planned features are not represented as completed work. Additional learning repository links do not establish authorship. Review all public-facing content before use in applications.
 
 GitHub Pages settings: Source = GitHub Actions. If needed, manually run the Verify and deploy portfolio workflow.
