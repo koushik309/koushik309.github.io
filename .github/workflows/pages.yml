@@ -38,3 +38,22 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published website (not README)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://koushik309.github.io"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/?v=$GITHUB_SHA" -o /tmp/portfolio-en.html &&
+               curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/de/?v=$GITHUB_SHA" -o /tmp/portfolio-de.html &&
+               grep -q 'KV<span>.</span>engineering' /tmp/portfolio-en.html &&
+               grep -q 'Selected engineering work' /tmp/portfolio-en.html &&
+               grep -q 'Ausgewählte Projekte' /tmp/portfolio-de.html; then
+              echo "Verified public English and German portfolio pages"
+              exit 0
+            fi
+            echo "Public website not yet serving the expected pages (attempt $attempt)"
+            if [ "$attempt" -lt 6 ]; then sleep 5; fi
+          done
+          echo "::error::Public website does not serve expected portfolio HTML"
+          exit 1
