@@ -72,6 +72,8 @@ jobs:
                grep -Fq 'Testautomatisierung &amp; Qualitätssicherung' /tmp/portfolio-de.html &&
                grep -Fq 'class="experience-date"' /tmp/portfolio-en.html &&
                grep -Fq 'id="education"' /tmp/portfolio-en.html &&
+               ! grep -Eq 'PORTFOLIO / 01|class="eyebrow">0[1-6] / ' /tmp/portfolio-en.html &&
+               ! grep -Eq 'PORTFOLIO / 01|class="eyebrow">0[1-6] / ' /tmp/portfolio-de.html &&
                grep -Fq 'id="education"' /tmp/portfolio-de.html &&
                grep -Fq 'M.Sc. Mechatronics' /tmp/portfolio-en.html &&
                grep -Fq 'B.Tech. Mechanical Engineering' /tmp/portfolio-en.html &&
