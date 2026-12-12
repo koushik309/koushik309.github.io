@@ -124,8 +124,8 @@ def education_html(lang):
     cards=[]
     for item in education_data:
         tags=''.join(f'<span class="tag">{esc(s)}</span>' for s in item['areas'][lang])
-        grade=esc(item['grade'] if lang=='en' else item['grade'].replace('.',','))
-        cards.append(f'<article class="panel education-card" id="education-{item["id"]}"><div class="education-header"><div><div class="eyebrow">{esc(item["institution"])}</div><h3>{esc(item["degree"][lang])}</h3></div><div class="education-grade"><strong>{grade}</strong><span>{("Grade" if lang=="en" else "Note")}</span></div></div><p class="education-meta">{esc(item["period"][lang])}</p><p class="education-meta">{esc(item["location"][lang])}</p><h4>{("Thesis" if lang=="en" else "Abschlussarbeit")}</h4><p class="education-thesis">{esc(item["thesis"][lang])}</p><div class="tags education-tags">{tags}</div></article>')
+        grade=esc(item['classification'][lang])
+        cards.append(f'<article class="panel education-card" id="education-{item["id"]}"><div class="education-header"><div><div class="eyebrow">{esc(item["institution"])}</div><h3>{esc(item["degree"][lang])}</h3></div><div class="education-grade"><strong>{grade}</strong><span>{("Classification" if lang=="en" else "Abschlussbewertung")}</span></div></div><p class="education-meta">{esc(item["period"][lang])}</p><p class="education-meta">{esc(item["location"][lang])}</p><h4>{("Thesis" if lang=="en" else "Abschlussarbeit")}</h4><p class="education-thesis">{esc(item["thesis"][lang])}</p><div class="tags education-tags">{tags}</div></article>')
     return ''.join(cards)
 
 for lang,t in T.items():
