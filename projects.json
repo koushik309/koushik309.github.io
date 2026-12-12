@@ -1,7 +1,7 @@
 [
   {
     "id": "adas",
-    "name": "ROS-ADAS | Autonomous Driving Simulation",
+    "name": "ROS-ADAS | Lane Detection & Braking Simulation",
     "category": "embedded",
     "status": "active",
     "featured": true,
