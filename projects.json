@@ -177,25 +177,28 @@
     "name": "ROS2 Robot Validation",
     "repo": "ros2-robot-validation",
     "category": "embedded",
-    "status": "review",
+    "status": "closed",
     "featured": true,
     "stack": [
       "ROS 2",
-      "Robotics"
+      "Python",
+      "Pydantic",
+      "Click",
+      "rosbag2"
     ],
     "en": {
-      "summary": "Public repository focused by name on robot validation; detailed scope awaits review.",
-      "problem": "Explore validation for robotic systems.",
-      "approach": "Repository available for inspection; implementation details are not asserted because a README was not available during review.",
-      "quality": "Test results and maturity have not been established.",
-      "next": "Document architecture, validation scenarios and reproducible test commands."
+      "summary": "ROS 2 orchestration prototype for YAML-driven simulation runs, topic readiness and telemetry recording.",
+      "problem": "Explore repeatable robot test orchestration and traceable run artifacts.",
+      "approach": "A Click CLI loads a Pydantic specification, starts an external robot simulation, polls required ROS topics and optionally records rosbag2 data and logs.",
+      "quality": "Closed prototype: the motion-test descriptors are parsed but not evaluated. HIL, replay and automated metrics/reporting are not implemented. End-to-end simulator results have not been verified.",
+      "next": "Preserved as a documented reference snapshot; no further work planned for this scope."
     },
     "de": {
-      "summary": "Öffentliches Repository zur Robotervalidierung; Details müssen noch geprüft werden.",
-      "problem": "Validierung für Robotersysteme untersuchen.",
-      "approach": "Das Repository ist einsehbar. Implementierungsdetails werden ohne verfügbares README nicht behauptet.",
-      "quality": "Testergebnisse und Reifegrad sind nicht festgestellt.",
-      "next": "Architektur, Validierungsszenarien und reproduzierbare Testbefehle dokumentieren."
+      "summary": "ROS-2-Orchestrierungsprototyp für YAML-basierte Simulationsläufe, Topic-Verfügbarkeit und Telemetrie.",
+      "problem": "Wiederholbare Testabläufe und nachvollziehbare Artefakte untersuchen.",
+      "approach": "Eine Click-CLI lädt eine Pydantic-Spezifikation, startet eine externe Simulation, prüft ROS-Topics und zeichnet optional rosbag2-Daten sowie Logs auf.",
+      "quality": "Abgeschlossener Prototyp: Testparameter werden eingelesen, aber nicht ausgewertet. HIL, Replay, Metriken und Berichte fehlen. Keine bestätigten End-to-End-Simulationstests.",
+      "next": "Dokumentierter Referenzstand; keine weitere Entwicklung in diesem Umfang geplant."
     }
   },
   {
@@ -203,25 +206,28 @@
     "name": "Pytest Automation",
     "repo": "pytest-automation",
     "category": "devops",
-    "status": "review",
+    "status": "completed",
     "featured": false,
     "stack": [
+      "Python",
       "pytest",
-      "Test automation"
+      "pytest-bdd",
+      "Gherkin",
+      "GitHub Actions"
     ],
     "en": {
-      "summary": "Public repository named for pytest automation; scope and results await review.",
-      "problem": "Explore automated software testing.",
-      "approach": "Inspect the repository before drawing conclusions about the framework, fixtures or integration.",
-      "quality": "No verified coverage or execution result is claimed.",
-      "next": "Add a README, example test run and CI evidence."
+      "summary": "Completed learning exercises covering assertions, fixtures, markers and behavior-driven testing with pytest-bdd.",
+      "problem": "Practice reusable test patterns and readable behavior specifications.",
+      "approach": "Python tests exercise assertions and exceptions, fixture-based data, smoke/sanity selection and Gherkin scenarios with parameter tables. GitHub Actions runs the suite and publishes JUnit XML.",
+      "quality": "The educational scope is complete; four intentional assertion failures are marked strict expected failures. The current CI result is available in the repository; no production application coverage is claimed.",
+      "next": "Completed learning snapshot; use the examples as a reference for future test automation projects."
     },
     "de": {
-      "summary": "Öffentliches Repository zur pytest-Automatisierung; Umfang und Ergebnisse müssen noch geprüft werden.",
-      "problem": "Automatisierte Softwaretests untersuchen.",
-      "approach": "Repository prüfen, bevor Aussagen zu Framework, Fixtures oder Integration getroffen werden.",
-      "quality": "Keine bestätigte Testabdeckung oder Ausführungsergebnisse.",
-      "next": "README, beispielhaften Testlauf und CI-Nachweis ergänzen."
+      "summary": "Abgeschlossene Lernübungen zu Assertions, Fixtures, Markern und verhaltensbasierten Tests mit pytest-bdd.",
+      "problem": "Wiederverwendbare Testmuster und verständliche Verhaltensbeschreibungen üben.",
+      "approach": "Python-Tests prüfen Assertions, Exceptions, Fixtures, Smoke-/Sanity-Auswahl und Gherkin-Szenarien mit Beispieldaten. GitHub Actions führt die Tests aus und veröffentlicht JUnit-XML.",
+      "quality": "Lernumfang abgeschlossen; vier absichtliche Fehler sind als strikte erwartete Fehler markiert. Der aktuelle CI-Status steht im Repository; keine Aussage zur Abdeckung produktiver Anwendungen.",
+      "next": "Abgeschlossener Lernstand als Referenz für zukünftige Testautomatisierungsprojekte."
     }
   },
   {
@@ -229,25 +235,28 @@
     "name": "ResNet Image Classification",
     "repo": "Resnet_christmas_img_classification",
     "category": "ai",
-    "status": "review",
+    "status": "closed",
     "featured": false,
     "stack": [
+      "Python",
+      "PyTorch",
+      "torchvision",
       "ResNet",
-      "Image classification"
+      "Computer vision"
     ],
     "en": {
-      "summary": "Image classification repository with ResNet in its name; training details await review.",
-      "problem": "Explore image classification with a residual network.",
-      "approach": "Model, data and training pipeline need documentation before they can be described reliably.",
-      "quality": "No accuracy or benchmark has been verified.",
-      "next": "Document dataset, training procedure and evaluation metrics."
+      "summary": "Closed image-classification experiment with custom residual bottleneck blocks, image augmentation and training/evaluation code.",
+      "problem": "Explore residual neural networks and image classification.",
+      "approach": "ImageFolder datasets feed 224×224 transforms, residual blocks, adaptive pooling, classification, cross-entropy and SGD. A separate script explores checkpoint-based torchvision ResNet152 inference.",
+      "quality": "Source-code prototype only. Datasets and weights are absent, and the inference path needs repair. No accuracy or successful end-to-end training is claimed.",
+      "next": "Preserved as a documented learning snapshot; no further development planned for this scope."
     },
     "de": {
-      "summary": "Repository zur Bildklassifikation mit ResNet im Namen; Trainingsdetails müssen noch geprüft werden.",
-      "problem": "Bildklassifikation mit einem Residual Network untersuchen.",
-      "approach": "Modell, Daten und Trainingspipeline müssen noch dokumentiert werden.",
-      "quality": "Keine bestätigte Genauigkeit oder Benchmarks.",
-      "next": "Datensatz, Trainingsablauf und Bewertungsmetriken dokumentieren."
+      "summary": "Abgeschlossener Bildklassifikationsprototyp mit Residualblöcken, Bildaugmentation und Trainings-/Evaluierungscode.",
+      "problem": "Residualnetze und Bildklassifikation untersuchen.",
+      "approach": "ImageFolder-Datensätze werden auf 224×224 transformiert und über Residualblöcke, Pooling, Klassifikation, Kreuzentropie und SGD verarbeitet. Ein separates Skript untersucht ResNet152-Inferenz.",
+      "quality": "Nur Quellcode-Prototyp. Datensätze und Gewichte fehlen; der Inferenzpfad benötigt Korrekturen. Keine bestätigte Genauigkeit oder End-to-End-Trainingsausführung.",
+      "next": "Dokumentierter Lernstand; keine weitere Entwicklung in diesem Umfang geplant."
     }
   }
 ]

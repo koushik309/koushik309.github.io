@@ -50,12 +50,19 @@ jobs:
                grep -q 'Selected engineering work' /tmp/portfolio-en.html &&
                grep -q 'Ausgewählte Projekte' /tmp/portfolio-de.html &&
                grep -q 'Design. Build. Automate. Validate.' /tmp/portfolio-en.html &&
-               grep -Fq 'mailto:koushikvarma9999@gmail.com' /tmp/portfolio-en.html &&
-               grep -Fq 'mailto:koushikvarma9999@gmail.com' /tmp/portfolio-de.html &&
+               grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-en.html &&
+               grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-de.html &&
                grep -Fq 'https://github.com/koushik309/LocalMedia' /tmp/portfolio-en.html &&
                grep -Fq 'https://github.com/koushik309/ROS-ADAS' /tmp/portfolio-en.html &&
                curl -fsSL --max-time 20 "$base/projects/adas.html?v=$GITHUB_SHA" -o /tmp/portfolio-adas.html &&
-               grep -Fq 'all 48 drive commands were zero' /tmp/portfolio-adas.html; then
+               grep -Fq 'all 48 drive commands were zero' /tmp/portfolio-adas.html &&
+               grep -Fq 'assets/projects/adas-clear.webp' /tmp/portfolio-adas.html &&
+               grep -Fq 'assets/projects/localmedia-cassette.png' /tmp/portfolio-en.html &&
+               grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&
+               grep -Fq 'data-status="closed"' /tmp/portfolio-en.html &&
+               curl -fsSL --max-time 20 "$base/assets/projects/adas-clear.webp?v=$GITHUB_SHA" -o /tmp/adas.webp &&
+               curl -fsSL --max-time 20 "$base/assets/projects/localmedia-cassette.png?v=$GITHUB_SHA" -o /tmp/localmedia.png &&
+               test -s /tmp/adas.webp && test -s /tmp/localmedia.png; then
               echo "Verified public English and German portfolio pages"
               exit 0
             fi
