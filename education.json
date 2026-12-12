@@ -16,21 +16,23 @@
     },
     "grade": "1.7",
     "thesis": {
-      "en": "Computer-vision algorithm for analysing plant growth using machine learning.",
-      "de": "Computer-Vision-Algorithmus zur Analyse des Pflanzenwachstums mithilfe von Machine Learning."
+      "en": "Development of a computer vision algorithm using machine learning to analyse plant growth and a retrieval-augmented generation (RAG) application to provide users with relevant recommendations.",
+      "de": "Entwicklung eines Computer-Vision-Algorithmus mit Machine Learning zur Analyse des Pflanzenwachstums sowie einer Anwendung mit Retrieval-Augmented Generation (RAG), die Nutzern relevante Empfehlungen bereitstellt."
     },
     "areas": {
       "en": [
         "Mechatronics",
         "Computer vision",
         "Machine learning",
-        "Neural networks"
+        "Neural networks",
+        "Retrieval-augmented generation (RAG)"
       ],
       "de": [
         "Mechatronik",
         "Computer Vision",
         "Machine Learning",
-        "Neuronale Netze"
+        "Neuronale Netze",
+        "Retrieval-Augmented Generation (RAG)"
       ]
     }
   },

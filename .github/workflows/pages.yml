@@ -76,6 +76,8 @@ jobs:
                ! grep -Eq 'PORTFOLIO / 01|class="eyebrow">0[1-6] / ' /tmp/portfolio-de.html &&
                grep -Fq 'id="education"' /tmp/portfolio-de.html &&
                grep -Fq 'M.Sc. Mechatronics' /tmp/portfolio-en.html &&
+               grep -Fq 'application to provide users with relevant recommendations' /tmp/portfolio-en.html &&
+               grep -Fq 'die Nutzern relevante Empfehlungen bereitstellt' /tmp/portfolio-de.html &&
                grep -Fq 'B.Tech. Mechanical Engineering' /tmp/portfolio-en.html &&
                grep -Fq 'M.Sc. Mechatronik' /tmp/portfolio-de.html &&
                grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&
