@@ -1,0 +1,375 @@
+[
+  {
+    "id": "philips",
+    "company": "Larsen & Toubro Technology Services",
+    "client": "Philips Medical Systems",
+    "role": "DevOps and Automation Engineer",
+    "start": "2025-06",
+    "end": null,
+    "location": {
+      "en": "Böblingen, Germany",
+      "de": "Böblingen, Deutschland"
+    },
+    "stack": [
+      "Python",
+      "Bash",
+      "GitHub Actions",
+      "Jenkins",
+      "GitLab",
+      "Gerrit",
+      "Bazel",
+      "CMake",
+      "Artifactory",
+      "Terraform",
+      "Ansible",
+      "Docker",
+      "Linux",
+      "Windows",
+      "QEMU",
+      "VMware",
+      "pytest",
+      "pytest-bdd",
+      "REST",
+      "gRPC",
+      "SSH",
+      "TLS/HTTPS",
+      "Wireshark",
+      "SQL",
+      "Yocto",
+      "PKI",
+      "HSM",
+      "Claude Code",
+      "GitHub Copilot"
+    ],
+    "impact": [
+      {
+        "value": "3+",
+        "en": "Repositories supported by CI/CD automation",
+        "de": "Repositories mit CI/CD-Automatisierung"
+      }
+    ],
+    "en": {
+      "summary": "Own engineering and automation work across the software delivery lifecycle for medical-device software, combining monitoring development, build infrastructure, automated validation and operational troubleshooting.",
+      "groups": [
+        [
+          "DevOps, build & release engineering",
+          [
+            "Develop and maintain CI/CD pipelines across multiple repositories, using reusable GitHub Actions workflows and Jenkins automation to standardize builds, test execution and release preparation.",
+            "Work with GitLab, Gerrit, Bazel, CMake and Artifactory in source control, build and artifact management workflows; use Terraform and Ansible for infrastructure and environment automation.",
+            "Integrate automated quality gates, test reports and build artifacts into delivery workflows; investigate failed builds, dependency problems and environment configuration issues."
+          ]
+        ],
+        [
+          "Software development & component ownership",
+          [
+            "Own a monitoring component from requirements and technical design through implementation, automated testing, deployment and operational troubleshooting.",
+            "Develop modular Python tools and REST/SSH automation for device configuration, software updates, status queries and diagnostic workflows; use gRPC in monitoring-tool development.",
+            "Work with Linux and Windows services, interfaces, permissions, configuration and operational logs to identify and resolve component-level failures."
+          ]
+        ],
+        [
+          "Automated testing & embedded validation",
+          [
+            "Design reusable Python, pytest and pytest-bdd validation routines for functional, integration and regression checks; support hardware-integrated test environments and reproducible QEMU/VMware setups.",
+            "Work with embedded Linux and Yocto build configurations, recipes, images, BSP integration, kernel configuration, device trees and driver-related validation.",
+            "Use OpenCV, NumPy and NeuroKit2 in waveform and signal-analysis validation; generate test evidence, reports and quality indicators to support troubleshooting."
+          ]
+        ],
+        [
+          "Reliability, networking & security",
+          [
+            "Perform root-cause analysis of software, infrastructure and device communication problems using TCP/IP, DNS, curl, Wireshark, SSH and Linux/Windows diagnostics.",
+            "Troubleshoot REST endpoints, certificates, TLS/HTTPS communication, credentials and service permissions.",
+            "Work with PKI, certification authorities and hardware security modules in software licensing workflows that enable supported device functionality."
+          ]
+        ],
+        [
+          "Data engineering & applied AI",
+          [
+            "Use advanced SQL and data warehousing approaches for storing, querying and analyzing application and diagnostic logs.",
+            "Develop AI-assisted agents to analyze CI/CD errors and logs, using Claude Code/API-assisted workflows and GitHub Copilot to support engineering productivity; review generated suggestions and outputs."
+          ]
+        ],
+        [
+          "Technical leadership & collaboration",
+          [
+            "Mentor junior developers and contribute to technical design decisions, implementation reviews, issue investigation and knowledge sharing.",
+            "Collaborate with software, testing and infrastructure stakeholders to align validation and delivery work in a safety-critical medical software context."
+          ]
+        ]
+      ]
+    },
+    "de": {
+      "summary": "Verantwortung für Engineering und Automatisierung entlang des Software-Lebenszyklus im Medizintechnik-Umfeld, von Monitoring-Entwicklung und Build-Infrastruktur bis zur automatisierten Validierung und Fehleranalyse.",
+      "groups": [
+        [
+          "DevOps, Build- und Release-Engineering",
+          [
+            "Entwicklung und Pflege von CI/CD-Pipelines für mehrere Repositories mit wiederverwendbaren GitHub-Actions-Workflows und Jenkins-Automatisierung für Builds, Tests und Release-Vorbereitung.",
+            "Arbeit mit GitLab, Gerrit, Bazel, CMake und Artifactory für Versionsverwaltung, Builds und Artefakte sowie Terraform und Ansible zur Infrastruktur- und Umgebungsautomatisierung.",
+            "Integration automatisierter Qualitätsprüfungen, Testberichte und Build-Artefakte in Lieferprozesse; Analyse fehlerhafter Builds, Abhängigkeiten und Konfigurationen."
+          ]
+        ],
+        [
+          "Softwareentwicklung und Komponentenverantwortung",
+          [
+            "Verantwortung für eine Monitoring-Komponente von Anforderungen und technischem Design über Implementierung und automatisierte Tests bis zu Deployment und Fehleranalyse.",
+            "Entwicklung modularer Python-Werkzeuge sowie REST-/SSH-Automatisierung für Gerätekonfiguration, Software-Updates, Statusabfragen und Diagnose; Einsatz von gRPC in Monitoring-Werkzeugen.",
+            "Analyse von Linux- und Windows-Diensten, Schnittstellen, Berechtigungen, Konfigurationen und Logs zur Behebung von Komponentenfehlern."
+          ]
+        ],
+        [
+          "Testautomatisierung und Embedded-Validierung",
+          [
+            "Entwicklung wiederverwendbarer Python-, pytest- und pytest-bdd-Tests für Funktions-, Integrations- und Regressionstests; Unterstützung hardwarenaher Testumgebungen und reproduzierbarer QEMU-/VMware-Setups.",
+            "Arbeit mit Embedded Linux und Yocto-Build-Konfigurationen, Recipes, Images, BSP-Integration, Kernel-Konfiguration, Device Trees und treibernaher Validierung.",
+            "Einsatz von OpenCV, NumPy und NeuroKit2 zur Validierung von Signal- und Kurvenverläufen; Erstellung von Testnachweisen, Berichten und Qualitätskennzahlen."
+          ]
+        ],
+        [
+          "Zuverlässigkeit, Netzwerke und Sicherheit",
+          [
+            "Ursachenanalyse von Software-, Infrastruktur- und Kommunikationsproblemen mit TCP/IP, DNS, curl, Wireshark, SSH und Linux-/Windows-Diagnose.",
+            "Fehleranalyse bei REST-Endpunkten, Zertifikaten, TLS-/HTTPS-Kommunikation, Zugangsdaten und Dienstberechtigungen.",
+            "Arbeit mit PKI, Zertifizierungsstellen und Hardware Security Modules für Softwarelizenzierung zur Freischaltung unterstützter Gerätefunktionen."
+          ]
+        ],
+        [
+          "Data Engineering und angewandte KI",
+          [
+            "Einsatz fortgeschrittener SQL-Abfragen und Data-Warehousing-Ansätze zur Speicherung und Analyse von Anwendungs- und Diagnoselogs.",
+            "Entwicklung KI-gestützter Agenten zur Analyse von CI/CD-Fehlern und Logs mit Claude Code/API-gestützten Abläufen und GitHub Copilot; Prüfung generierter Vorschläge und Ergebnisse."
+          ]
+        ],
+        [
+          "Technische Verantwortung und Zusammenarbeit",
+          [
+            "Mentoring von Nachwuchsentwicklern sowie Mitwirkung an technischen Designentscheidungen, Implementierungsreviews, Fehleranalyse und Wissensaustausch.",
+            "Zusammenarbeit mit Software-, Test- und Infrastrukturteams zur Abstimmung von Validierung und Auslieferung im sicherheitskritischen Medizintechnik-Umfeld."
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "innofarming",
+    "company": "Innofarming GmbH",
+    "role": "Embedded Software Developer",
+    "start": "2021-03",
+    "end": "2024-11",
+    "location": {
+      "en": "Siegen, Germany",
+      "de": "Siegen, Deutschland"
+    },
+    "stack": [
+      "Python",
+      "C",
+      "C++",
+      "OpenCV",
+      "Embedded Linux",
+      "Yocto",
+      "ESP32",
+      "Arduino",
+      "FreeRTOS",
+      "UART",
+      "SPI",
+      "I²C",
+      "Kria KV260",
+      "Vitis",
+      "REST",
+      "MQTT",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "pytest",
+      "Prometheus",
+      "Grafana",
+      "SQL",
+      "ETL/ELT",
+      "PySpark",
+      "Databricks",
+      "RAG",
+      "Vector databases",
+      "Angular",
+      "PKI",
+      "HSM"
+    ],
+    "impact": [
+      {
+        "value": "30%",
+        "en": "Shorter release cycles",
+        "de": "Kürzere Release-Zyklen"
+      },
+      {
+        "value": "25%",
+        "en": "Lower error rates",
+        "de": "Geringere Fehlerrate"
+      }
+    ],
+    "en": {
+      "summary": "Developed embedded software, computer vision and connected data workflows for vertical farming, integrating sensor-equipped devices with software services, automated delivery and applied AI.",
+      "groups": [
+        [
+          "Embedded systems & device integration",
+          [
+            "Developed Python and C/C++ software for sensor-oriented farming systems, integrating embedded devices and hardware interfaces through UART, SPI and I²C.",
+            "Worked with ESP32, Arduino and FreeRTOS, embedded Linux, Yocto recipes, BSPs, device trees, kernel configuration and driver integration; explored FPGA/MPSoC development on AMD-Xilinx Kria KV260 with Vitis.",
+            "Integrated device telemetry and service communication through MQTT and REST APIs; worked with PKI, certification authorities and HSM-backed software licensing for hardware functionality."
+          ]
+        ],
+        [
+          "Computer vision & automation",
+          [
+            "Developed image-processing and computer-vision workflows using Python and OpenCV for plant analysis, object detection, segmentation and image classification.",
+            "Combined image and sensor data in automation workflows supporting plant monitoring and agricultural operations.",
+            "Collaborated across embedded, computer-vision and application development to integrate perception and device software."
+          ]
+        ],
+        [
+          "DevOps, cloud deployment & testing",
+          [
+            "Built and optimized Docker-based deployment and CI/CD workflows, contributing to 30% shorter release cycles and 25% lower error rates.",
+            "Deployed Kubernetes services supporting producer billing and agricultural-produce workflows; integrated services and device data through APIs.",
+            "Implemented pytest-based automated black-box and white-box checks and used Prometheus/Grafana for monitoring software and pipeline behavior."
+          ]
+        ],
+        [
+          "Data engineering & applied AI",
+          [
+            "Developed ETL/ELT and image/sensor processing pipelines using advanced SQL, data warehousing, PySpark and Databricks for image sorting and classification.",
+            "Developed a retrieval-augmented generation assistant for plant-health questions using image-related data, vector databases and retrieval of relevant issues and precautions.",
+            "Used AI-assisted development tools, including GitHub Copilot and Claude Code, as part of software engineering workflows."
+          ]
+        ],
+        [
+          "Application integration & collaboration",
+          [
+            "Worked on REST/MQTT service integration and Angular-based user-facing functionality to connect data and device workflows.",
+            "Collaborated with multidisciplinary teams on integration, testing, troubleshooting and iterative delivery of vertical-farming software."
+          ]
+        ]
+      ]
+    },
+    "de": {
+      "summary": "Entwicklung von Embedded Software, Computer Vision und vernetzten Datenprozessen für Vertical Farming mit Integration sensorbasierter Geräte, Softwaredienste, automatisierter Auslieferung und angewandter KI.",
+      "groups": [
+        [
+          "Embedded Systems und Geräteintegration",
+          [
+            "Entwicklung von Python- und C/C++-Software für sensorbasierte Agrarsysteme sowie Integration eingebetteter Geräte über UART, SPI und I²C.",
+            "Arbeit mit ESP32, Arduino, FreeRTOS, Embedded Linux, Yocto-Recipes, BSPs, Device Trees, Kernel-Konfiguration und Treiberintegration; FPGA-/MPSoC-Entwicklung mit AMD-Xilinx Kria KV260 und Vitis untersucht.",
+            "Integration von Gerätetelemetrie und Diensten über MQTT und REST; Arbeit mit PKI, Zertifizierungsstellen und HSM-gestützter Softwarelizenzierung zur Freischaltung von Hardwarefunktionen."
+          ]
+        ],
+        [
+          "Computer Vision und Automatisierung",
+          [
+            "Entwicklung von Bildverarbeitung mit Python und OpenCV für Pflanzenanalyse, Objekterkennung, Segmentierung und Bildklassifikation.",
+            "Verknüpfung von Bild- und Sensordaten in automatisierten Abläufen zur Pflanzenüberwachung und Unterstützung landwirtschaftlicher Prozesse.",
+            "Zusammenarbeit zwischen Embedded-, Computer-Vision- und Anwendungsentwicklung zur Integration von Wahrnehmungs- und Gerätesoftware."
+          ]
+        ],
+        [
+          "DevOps, Cloud-Deployment und Tests",
+          [
+            "Aufbau und Optimierung Docker-basierter Deployments und CI/CD-Workflows mit einem Beitrag zu 30 % kürzeren Release-Zyklen und 25 % geringeren Fehlerraten.",
+            "Deployment von Kubernetes-Diensten für Erzeugerabrechnung und landwirtschaftliche Warenprozesse; Integration von Diensten und Gerätedaten über APIs.",
+            "Automatisierte Blackbox- und Whitebox-Tests mit pytest sowie Monitoring von Software und Pipelines mit Prometheus und Grafana."
+          ]
+        ],
+        [
+          "Data Engineering und angewandte KI",
+          [
+            "Entwicklung von ETL-/ELT- sowie Bild- und Sensordatenpipelines mit fortgeschrittenem SQL, Data Warehousing, PySpark und Databricks zur Bildsortierung und -klassifikation.",
+            "Entwicklung eines RAG-Assistenten für Fragen zur Pflanzengesundheit mit bildbezogenen Daten, Vektordatenbanken und Retrieval relevanter Probleme und Vorsichtsmaßnahmen.",
+            "Einsatz KI-gestützter Entwicklungswerkzeuge wie GitHub Copilot und Claude Code in Softwareentwicklungsprozessen."
+          ]
+        ],
+        [
+          "Anwendungsintegration und Zusammenarbeit",
+          [
+            "Arbeit an REST-/MQTT-Dienstintegration und Angular-basierten Benutzerfunktionen zur Verbindung von Daten- und Geräteprozessen.",
+            "Zusammenarbeit mit interdisziplinären Teams bei Integration, Tests, Fehleranalyse und iterativer Auslieferung von Vertical-Farming-Software."
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "wipro",
+    "company": "Wipro Pvt. Ltd.",
+    "role": "Project Engineer / Full Stack Developer",
+    "start": "2019-06",
+    "end": "2020-10",
+    "location": {
+      "en": "India",
+      "de": "Indien"
+    },
+    "stack": [
+      "Java",
+      "IBM Maximo",
+      "IBM TRIRIGA",
+      "IBM Cloud Pak for Data",
+      "REST",
+      "SQL",
+      "Enterprise integration"
+    ],
+    "impact": [
+      {
+        "value": "50%",
+        "en": "Reduction in processing time",
+        "de": "Kürzere Verarbeitungszeit"
+      }
+    ],
+    "en": {
+      "summary": "Worked on enterprise application development, backend automation, system integration and data-platform migration in an enterprise software environment.",
+      "groups": [
+        [
+          "Enterprise application development",
+          [
+            "Developed Java backend extensions and business-object customizations for IBM Maximo and IBM TRIRIGA, supporting enterprise asset and workplace management workflows.",
+            "Implemented automation and integration routines to connect enterprise applications and streamline business processes."
+          ]
+        ],
+        [
+          "Data migration & system integration",
+          [
+            "Contributed to migration work involving IBM Cloud Pak for Data and enterprise data integration.",
+            "Worked with REST interfaces, database queries and data-processing routines to support application interoperability and operational workflows."
+          ]
+        ],
+        [
+          "Testing, troubleshooting & delivery",
+          [
+            "Supported functional testing, debugging and issue resolution for enterprise application changes; collaborated with delivery stakeholders to improve processing efficiency."
+          ]
+        ]
+      ]
+    },
+    "de": {
+      "summary": "Mitarbeit an Enterprise-Anwendungen, Backend-Automatisierung, Systemintegration und Datenplattformmigration im Unternehmenssoftware-Umfeld.",
+      "groups": [
+        [
+          "Enterprise-Anwendungsentwicklung",
+          [
+            "Entwicklung von Java-Backend-Erweiterungen und Business-Object-Anpassungen für IBM Maximo und IBM TRIRIGA zur Unterstützung von Asset- und Arbeitsplatzmanagement.",
+            "Implementierung von Automatisierungs- und Integrationsroutinen zur Verbindung von Unternehmensanwendungen und Verbesserung von Geschäftsprozessen."
+          ]
+        ],
+        [
+          "Datenmigration und Systemintegration",
+          [
+            "Mitarbeit an Migrationen mit IBM Cloud Pak for Data sowie an der Integration von Unternehmensdaten.",
+            "Arbeit mit REST-Schnittstellen, Datenbankabfragen und Datenverarbeitungsroutinen zur Unterstützung der Anwendungsintegration und operativer Abläufe."
+          ]
+        ],
+        [
+          "Tests, Fehleranalyse und Auslieferung",
+          [
+            "Unterstützung von Funktionstests, Debugging und Fehlerbehebung bei Änderungen an Unternehmensanwendungen; Zusammenarbeit mit Projektbeteiligten zur Verbesserung der Verarbeitungseffizienz."
+          ]
+        ]
+      ]
+    }
+  }
+]

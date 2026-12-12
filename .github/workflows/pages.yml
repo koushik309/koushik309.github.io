@@ -60,6 +60,12 @@ jobs:
                grep -Fq 'assets/projects/localmedia-cassette.png' /tmp/portfolio-en.html &&
                grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&
                grep -Fq 'data-status="closed"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="experience-philips"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="experience-innofarming"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="experience-wipro"' /tmp/portfolio-en.html &&
+               grep -Fq 'Mar 2021' /tmp/portfolio-en.html &&
+               grep -Fq 'März 2021' /tmp/portfolio-de.html &&
+               grep -Fq 'IBM TRIRIGA' /tmp/portfolio-de.html &&
                curl -fsSL --max-time 20 "$base/assets/projects/adas-clear.webp?v=$GITHUB_SHA" -o /tmp/adas.webp &&
                curl -fsSL --max-time 20 "$base/assets/projects/localmedia-cassette.png?v=$GITHUB_SHA" -o /tmp/localmedia.png &&
                test -s /tmp/adas.webp && test -s /tmp/localmedia.png; then
