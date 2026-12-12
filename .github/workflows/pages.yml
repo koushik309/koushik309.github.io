@@ -88,10 +88,8 @@ jobs:
                ! grep -Eq 'PORTFOLIO / 01|class="eyebrow">0[1-6] / ' /tmp/portfolio-de.html &&
                grep -Fq 'id="education"' /tmp/portfolio-de.html &&
                grep -Fq 'M.Sc. Mechatronics' /tmp/portfolio-en.html &&
-               grep -Fq '<strong>Good</strong>' /tmp/portfolio-en.html &&
-               grep -Fq '<strong>First Class with Distinction</strong>' /tmp/portfolio-en.html &&
-               grep -Fq '<strong>Gut</strong>' /tmp/portfolio-de.html &&
-               grep -Fq '<strong>Erste Klasse mit Auszeichnung</strong>' /tmp/portfolio-de.html &&
+               ! grep -Fq 'class="education-grade"' /tmp/portfolio-en.html &&
+               ! grep -Fq 'class="education-grade"' /tmp/portfolio-de.html &&
                grep -Fq 'application to provide users with relevant recommendations' /tmp/portfolio-en.html &&
                grep -Fq 'die Nutzern relevante Empfehlungen bereitstellt' /tmp/portfolio-de.html &&
                grep -Fq 'B.Tech. Mechanical Engineering' /tmp/portfolio-en.html &&

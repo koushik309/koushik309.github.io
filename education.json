@@ -33,10 +33,6 @@
         "Neuronale Netze",
         "Retrieval-Augmented Generation (RAG)"
       ]
-    },
-    "classification": {
-      "en": "Good",
-      "de": "Gut"
     }
   },
   {
@@ -69,10 +65,6 @@
         "Wärmeübertragung",
         "Thermische Systeme"
       ]
-    },
-    "classification": {
-      "en": "First Class with Distinction",
-      "de": "Erste Klasse mit Auszeichnung"
     }
   }
 ]
