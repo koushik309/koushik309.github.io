@@ -1,0 +1,376 @@
+[
+  {
+    "id": "delivery",
+    "en": "DevOps & CI/CD",
+    "de": "DevOps & CI/CD",
+    "context": "professional",
+    "skills": [
+      "GitHub Actions",
+      "Jenkins",
+      "GitLab",
+      "Gerrit",
+      "Bazel",
+      "CMake",
+      "Artifactory",
+      "Git",
+      "Reusable workflows",
+      "Build automation",
+      "Artifact management",
+      "Release automation",
+      "Quality gates"
+    ],
+    "desc": {
+      "en": "Multi-repository delivery, repeatable builds and release workflows.",
+      "de": "Repository-übergreifende Auslieferung, reproduzierbare Builds und Release-Workflows."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "cloud",
+    "en": "Cloud & infrastructure",
+    "de": "Cloud & Infrastruktur",
+    "context": "mixed",
+    "skills": [
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS Lambda",
+      "Amazon Redshift",
+      "QEMU",
+      "VMware",
+      "Azure fundamentals"
+    ],
+    "desc": {
+      "en": "Containerized services, infrastructure automation and reproducible environments. AWS services are listed separately from employer-specific claims.",
+      "de": "Containerisierte Dienste, Infrastrukturautomatisierung und reproduzierbare Umgebungen. AWS-Dienste werden ohne Arbeitgeberzuordnung aufgeführt."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "test",
+    "en": "Test automation & quality engineering",
+    "de": "Testautomatisierung & Qualitätssicherung",
+    "context": "professional",
+    "skills": [
+      "pytest",
+      "pytest-bdd",
+      "Gherkin",
+      "Unit testing",
+      "Integration testing",
+      "System testing",
+      "Regression testing",
+      "Black-box testing",
+      "White-box testing",
+      "Hardware-integrated validation",
+      "Test reporting",
+      "JUnit XML"
+    ],
+    "desc": {
+      "en": "Reusable test suites, diagnostic validation, and evidence-driven quality checks.",
+      "de": "Wiederverwendbare Testsuiten, Diagnosevalidierung und nachweisbasierte Qualitätsprüfungen."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ],
+    "project": "pytest-automation"
+  },
+  {
+    "id": "programming",
+    "en": "Programming & software engineering",
+    "de": "Programmierung & Softwareentwicklung",
+    "context": "professional",
+    "skills": [
+      "Python",
+      "Java",
+      "C",
+      "C++",
+      "Bash",
+      "SQL",
+      "Modular architecture",
+      "Object-oriented programming",
+      "Component ownership",
+      "Technical design",
+      "Debugging"
+    ],
+    "desc": {
+      "en": "Maintainable software components, engineering tools and backend integration.",
+      "de": "Wartbare Softwarekomponenten, Engineering-Werkzeuge und Backend-Integration."
+    },
+    "evidence": [
+      "philips",
+      "innofarming",
+      "wipro"
+    ]
+  },
+  {
+    "id": "integration",
+    "en": "Backend, APIs & system integration",
+    "de": "Backend, APIs & Systemintegration",
+    "context": "professional",
+    "skills": [
+      "REST",
+      "gRPC",
+      "MQTT",
+      "HTTP",
+      "JSON",
+      "Distributed services",
+      "Service integration",
+      "Device telemetry",
+      "IBM Maximo",
+      "IBM TRIRIGA",
+      "IBM Cloud Pak for Data"
+    ],
+    "desc": {
+      "en": "Monitoring interfaces, connected devices and enterprise application integration.",
+      "de": "Monitoring-Schnittstellen, vernetzte Geräte und Integration von Unternehmensanwendungen."
+    },
+    "evidence": [
+      "philips",
+      "innofarming",
+      "wipro"
+    ]
+  },
+  {
+    "id": "embedded",
+    "en": "Embedded systems & edge computing",
+    "de": "Embedded Systems & Edge Computing",
+    "context": "professional",
+    "skills": [
+      "Embedded Linux",
+      "Yocto",
+      "BSP",
+      "BitBake recipes",
+      "Kernel configuration",
+      "Device trees",
+      "Device drivers",
+      "ESP32",
+      "Arduino",
+      "FreeRTOS",
+      "UART",
+      "SPI",
+      "I²C",
+      "AMD-Xilinx Kria KV260",
+      "Vitis"
+    ],
+    "desc": {
+      "en": "Hardware/software integration, embedded build environments and sensor communication.",
+      "de": "Hardware-/Softwareintegration, Embedded-Build-Umgebungen und Sensorkommunikation."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "robotics",
+    "en": "Robotics, ADAS & simulation",
+    "de": "Robotik, ADAS & Simulation",
+    "context": "project",
+    "skills": [
+      "ROS",
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "LiDAR",
+      "Camera processing",
+      "Sensor interfaces",
+      "Lane detection",
+      "Hough transform",
+      "Velocity gating",
+      "Synthetic sensor testing",
+      "rosbag2",
+      "SDF"
+    ],
+    "desc": {
+      "en": "Simulation-only perception, range-based stopping and reproducible sensor tests.",
+      "de": "Wahrnehmung, abstandsabhängiges Stoppen und reproduzierbare Sensortests in Simulationen."
+    },
+    "evidence": [],
+    "project": "adas"
+  },
+  {
+    "id": "data",
+    "en": "Data engineering & analytics",
+    "de": "Data Engineering & Analytik",
+    "context": "professional",
+    "skills": [
+      "Advanced SQL",
+      "ETL/ELT",
+      "Data warehousing",
+      "Databricks",
+      "PySpark",
+      "Image data pipelines",
+      "Sensor data processing",
+      "Log analytics"
+    ],
+    "desc": {
+      "en": "Data ingestion, transformation, image classification workflows and diagnostic-log storage.",
+      "de": "Datenaufnahme, Transformation, Bildklassifikationsprozesse und Speicherung von Diagnoselogs."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "vision",
+    "en": "Computer vision & machine learning",
+    "de": "Computer Vision & Machine Learning",
+    "context": "mixed",
+    "skills": [
+      "OpenCV",
+      "NumPy",
+      "PyTorch",
+      "torchvision",
+      "ResNet",
+      "Image classification",
+      "Object detection",
+      "Segmentation",
+      "Image augmentation",
+      "Signal analysis",
+      "NeuroKit2"
+    ],
+    "desc": {
+      "en": "Image-processing and signal-validation workflows; residual-network experiments are documented separately.",
+      "de": "Bildverarbeitung und Signalvalidierung; Experimente mit Residualnetzen sind separat dokumentiert."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ],
+    "project": "resnet"
+  },
+  {
+    "id": "ai",
+    "en": "Generative AI & AI-assisted engineering",
+    "de": "Generative KI & KI-gestütztes Engineering",
+    "context": "professional",
+    "skills": [
+      "Retrieval-augmented generation (RAG)",
+      "Vector databases",
+      "AI agents",
+      "Claude Code",
+      "GitHub Copilot",
+      "Log analysis",
+      "Retrieval pipelines"
+    ],
+    "desc": {
+      "en": "Applied retrieval assistants and AI-supported engineering workflows. The local voice assistant remains a planned project.",
+      "de": "Retrieval-Assistenten und KI-gestützte Entwicklungsabläufe. Der lokale Sprachassistent bleibt ein geplantes Projekt."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "reliability",
+    "en": "Observability, networking & reliability",
+    "de": "Observability, Netzwerke & Zuverlässigkeit",
+    "context": "professional",
+    "skills": [
+      "Prometheus",
+      "Grafana",
+      "Linux",
+      "Windows",
+      "TCP/IP",
+      "DNS",
+      "SSH",
+      "curl",
+      "Wireshark",
+      "Root-cause analysis",
+      "Service diagnostics",
+      "Monitoring"
+    ],
+    "desc": {
+      "en": "Operational troubleshooting, service visibility and network diagnostics.",
+      "de": "Betriebliche Fehleranalyse, Dienstüberwachung und Netzwerkdiagnose."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ],
+    "project": "api-port-detector"
+  },
+  {
+    "id": "security",
+    "en": "Security & device licensing",
+    "de": "Sicherheit & Gerätelizenzierung",
+    "context": "professional",
+    "skills": [
+      "PKI",
+      "Certification authorities (CA)",
+      "Hardware security modules (HSM)",
+      "TLS/HTTPS",
+      "Digital certificates",
+      "Software licensing",
+      "Permissions",
+      "Credential handling"
+    ],
+    "desc": {
+      "en": "Certificate-based communication and licensing workflows for supported device functionality.",
+      "de": "Zertifikatsbasierte Kommunikation und Lizenzierungsprozesse zur Freischaltung unterstützter Gerätefunktionen."
+    },
+    "evidence": [
+      "philips",
+      "innofarming"
+    ]
+  },
+  {
+    "id": "frontend",
+    "en": "Frontend & mobile development",
+    "de": "Frontend- & Mobile-Entwicklung",
+    "context": "mixed",
+    "skills": [
+      "Angular",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Android",
+      "Room",
+      "Media playback",
+      "Background tasks",
+      "PDF parsing"
+    ],
+    "desc": {
+      "en": "Web interfaces and personal Android projects with local persistence and media workflows.",
+      "de": "Weboberflächen und persönliche Android-Projekte mit lokaler Datenspeicherung und Medienprozessen."
+    },
+    "evidence": [
+      "innofarming"
+    ],
+    "project": "localmedia"
+  },
+  {
+    "id": "leadership",
+    "en": "Engineering ownership & collaboration",
+    "de": "Technische Verantwortung & Zusammenarbeit",
+    "context": "professional",
+    "skills": [
+      "End-to-end component ownership",
+      "Technical design decisions",
+      "Mentoring",
+      "Code reviews",
+      "Cross-functional collaboration",
+      "Technical documentation",
+      "Troubleshooting"
+    ],
+    "desc": {
+      "en": "Technical ownership from implementation to deployment, issue resolution and knowledge sharing.",
+      "de": "Technische Verantwortung von der Implementierung bis zum Deployment, Fehlerbehebung und Wissensaustausch."
+    },
+    "evidence": [
+      "philips",
+      "innofarming",
+      "wipro"
+    ]
+  }
+]

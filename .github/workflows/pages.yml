@@ -66,6 +66,11 @@ jobs:
                grep -Fq 'Mar 2021' /tmp/portfolio-en.html &&
                grep -Fq 'März 2021' /tmp/portfolio-de.html &&
                grep -Fq 'IBM TRIRIGA' /tmp/portfolio-de.html &&
+               grep -Fq 'id="skill-search"' /tmp/portfolio-en.html &&
+               grep -Fq 'data-skill-context="project"' /tmp/portfolio-en.html &&
+               grep -Fq 'Generative AI &amp; AI-assisted engineering' /tmp/portfolio-en.html &&
+               grep -Fq 'Testautomatisierung &amp; Qualitätssicherung' /tmp/portfolio-de.html &&
+               grep -Fq 'class="experience-date"' /tmp/portfolio-en.html &&
                curl -fsSL --max-time 20 "$base/assets/projects/adas-clear.webp?v=$GITHUB_SHA" -o /tmp/adas.webp &&
                curl -fsSL --max-time 20 "$base/assets/projects/localmedia-cassette.png?v=$GITHUB_SHA" -o /tmp/localmedia.png &&
                test -s /tmp/adas.webp && test -s /tmp/localmedia.png; then
