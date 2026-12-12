@@ -218,29 +218,32 @@
   },
   {
     "id": "adas",
-    "name": "ROS-based ADAS",
+    "name": "ROS-ADAS | Camera & Range Processing",
     "category": "embedded",
-    "status": "academic",
-    "featured": false,
+    "status": "active",
+    "featured": true,
     "stack": [
-      "ROS",
-      "Computer vision",
-      "Sensors",
-      "Simulation"
+      "ROS 2 Jazzy",
+      "C++17",
+      "Python",
+      "OpenCV",
+      "GitHub Actions"
     ],
     "en": {
-      "summary": "Academic project exploring lane identification, object detection and sensor processing in ROS simulation.",
-      "problem": "Explore perception components relevant to driver-assistance systems.",
-      "approach": "ROS-based simulation combines lane and object identification with sensor processing.",
-      "quality": "Academic scope only; not a production vehicle system or safety-certified implementation.",
-      "next": "Reconstruct a public demo with a documented dataset, simulation and evaluation."
+      "summary": "Simulation-only modernization of a ROS 2 ADAS demo, with camera lane detection, range-based stop requests and parallel C++ and Python implementations.",
+      "problem": "Explore driver-assistance perception and verification using reproducible synthetic sensor inputs. Adapted from the original open-source ROS 2 demo by Viplav Setia; the upstream implementation is not claimed as original work.",
+      "approach": "Camera frames pass through grayscale, Canny edges, region-of-interest masking, Hough line detection, boundary fitting, vanishing-point classification and annotation. A separate range callback requests zero velocity at a configurable threshold. Both languages use equivalent processing functions.",
+      "quality": "GitHub Actions is configured to build C++ nodes, run function tests in C++ and Python, and check ROS topic behavior with synthetic messages. Test execution status is not asserted here. Simulation-only; not safety-certified and not intended for real vehicle control. Source is private; repository access is required.",
+      "next": "Validate automated results, port the retained legacy simulator assets to modern Gazebo and document reproducible scenarios."
     },
     "de": {
-      "summary": "Studienprojekt zur Spur- und Objekterkennung sowie Sensorverarbeitung in einer ROS-Simulation.",
-      "problem": "Wahrnehmungskomponenten für Fahrerassistenzsysteme untersuchen.",
-      "approach": "ROS-basierte Simulation verbindet Spur- und Objekterkennung mit Sensorverarbeitung.",
-      "quality": "Akademischer Umfang; kein produktives oder sicherheitszertifiziertes Fahrzeugsystem.",
-      "next": "Eine öffentliche Demo mit Datensatz, Simulation und Auswertung erstellen."
-    }
+      "summary": "Modernisierung einer ROS-2-ADAS-Demo für Simulationen mit kamerabasierter Spurerkennung, abstandsabhängigen Stoppanforderungen und Implementierungen in C++ und Python.",
+      "problem": "Fahrerassistenz-Wahrnehmung und Verifikation anhand reproduzierbarer synthetischer Sensordaten untersuchen. Grundlage ist die ursprüngliche Open-Source-Demo von Viplav Setia; deren Implementierung wird nicht als eigene Urheberschaft dargestellt.",
+      "approach": "Kamerabilder werden über Graustufen, Canny-Kanten, ROI-Maske, Hough-Transformation, Linienanpassung und Fluchtpunktklassifikation verarbeitet. Ein separater Abstands-Callback fordert bei einem konfigurierbaren Grenzwert einen Stopp an. Beide Sprachen verwenden vergleichbare Verarbeitungsfunktionen.",
+      "quality": "GitHub Actions ist für C++-Builds, Funktionstests in C++ und Python sowie ROS-Topic-Tests mit synthetischen Nachrichten eingerichtet. Ein erfolgreicher Testlauf wird hier nicht behauptet. Nur für Simulationen, nicht sicherheitszertifiziert und nicht für reale Fahrzeugsteuerung. Das Repository ist privat; Zugriff erforderlich.",
+      "next": "Automatisierte Testergebnisse prüfen, die alten Simulator-Dateien auf modernes Gazebo portieren und reproduzierbare Szenarien dokumentieren."
+    },
+    "repo": "ROS-ADAS",
+    "private": true
   }
 ]

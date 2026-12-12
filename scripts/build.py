@@ -9,7 +9,7 @@ extra=['mask_detection_percentage','gentic_algo1','Reinforcement_Learning-309','
 metadata={}
 if os.getenv('REFRESH_GITHUB')=='1':
  for p in projects:
-  if not p.get('repo'):continue
+  if not p.get('repo') or p.get('private'):continue
   try:
    req=urllib.request.Request('https://api.github.com/repos/koushik309/'+p['repo'],headers={'Accept':'application/vnd.github+json','User-Agent':'engineering-portfolio'})
    with urllib.request.urlopen(req,timeout=7) as response:d=json.load(response)
@@ -23,7 +23,7 @@ def visual(p):return f'<div class="visual" aria-hidden="true"><svg viewBox="0 0 
 def tags(p):return '<div class="tags">'+''.join(f'<span class="tag">{esc(x)}</span>' for x in p['stack'])+'</div>'
 def status(p,t):return f'<span class="status {p["status"]}">• {t[p["status"]]}</span>'
 def card(p,t,lang):
- repo=p.get('repo');link=f'<a href="{gh}/{repo}">{t["source"]} ↗</a>' if repo else ''
+ repo=p.get('repo');link=f'<a href="{gh}/{repo}">{(t["source"] + (" (access required)" if lang=="en" else " (Zugriff erforderlich)")) if p.get("private") else t["source"]} ↗</a>' if repo else ''
  meta=f'<div class="meta">{t["updated"]}: {esc(metadata[repo])}</div>' if metadata.get(repo) else ''
  return f'<article class="project" data-project data-category="{p["category"]}" data-status="{p["status"]}">{visual(p)}<div class="project-body">{status(p,t)}<h3><a href="projects/{p["id"]}.html">{esc(p["name"])}</a></h3><p>{esc(p[lang]["summary"])}</p>{tags(p)}<div class="links"><a href="projects/{p["id"]}.html">{t["case"]} →</a>{link}</div>{meta}</div></article>'
 def shell(lang,title,description,body,detail=None):
@@ -48,7 +48,7 @@ for lang,t in T.items():
 <b>portfolio:</b> evolving</pre></div></section><section class="section" id="projects"><div class="eyebrow">01 / {t['projects']}</div><h2>{t['section']}</h2><p class="section-intro">{t['desc']}</p><div class="filters" aria-label="Project filters">{filters}</div><p class="note" aria-live="polite" data-count>{len(projects)} / {len(projects)}</p><div class="project-grid">{''.join(card(p,t,lang) for p in projects)}</div><details style="margin-top:30px"><summary>{t['other']}</summary><p class="note">{t['otherdesc']}</p><ul class="repo-list">{repo_list}</ul><a href="{gh}?tab=repositories">GitHub ↗</a></details></section><section class="section" id="experience"><div class="eyebrow">02 / {t['experience']}</div><h2>{t['experience']}</h2><p class="section-intro">{t['expintro']}</p><div class="experience">{xp}</div></section><section class="section" id="skills"><div class="eyebrow">03 / {t['skills']}</div><h2>{t['skills']}</h2><p class="section-intro">{t['sintro']}</p><div class="skill-grid">{skills}</div></section><section class="section"><div class="eyebrow">04 / Roadmap</div><h2>{t['road']}</h2><p class="section-intro">{t['roadintro']}</p><div class="roadmap"><article class="panel"><h3>{t['r1']}</h3><p>{t['r1d']}</p></article><article class="panel"><h3>{t['r2']}</h3><p>{t['r2d']}</p></article></div></section><section class="section contact" id="contact"><div><div class="eyebrow">05 / {t['contact']}</div><h2>{t['connect']}</h2><p class="section-intro">{t['contacttext']}</p></div><a class="btn primary" href="{gh}">GitHub ↗</a></section>'''
  (D/'index.html').write_text(shell(lang,t['intro'],t['lead'],body),encoding='utf8')
  for p in projects:
-  info=p[lang];repo=p.get('repo');link=f'<a class="btn primary" href="{gh}/{repo}">{t["source"]} ↗</a>' if repo else ''
+  info=p[lang];repo=p.get('repo');link=f'<a class="btn primary" href="{gh}/{repo}">{(t["source"] + (" (access required)" if lang=="en" else " (Zugriff erforderlich)")) if p.get("private") else t["source"]} ↗</a>' if repo else ''
   body=f'<article class="detail"><a class="back" href="../index.html#projects">← {t["back"]}</a><div class="eyebrow">{t[p["category"]]}</div><h1>{esc(p["name"])}</h1>{status(p,t)}<p class="lead">{esc(info["summary"])}</p>{tags(p)}<div class="actions">{link}</div>{visual(p)}'+''.join(f'<section class="panel"><h2>{t[k]}</h2><p>{esc(info[k])}</p></section>' for k in ['problem','approach','quality','next'])+'</article>'
   (D/'projects'/f'{p["id"]}.html').write_text(shell(lang,p['name'],info['summary'],body,p['id']),encoding='utf8')
 (S/'.nojekyll').touch()
