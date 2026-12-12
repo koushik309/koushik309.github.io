@@ -3,7 +3,7 @@
     "id": "adas",
     "name": "ROS-ADAS | Lane Detection & Braking Simulation",
     "category": "embedded",
-    "status": "active",
+    "status": "completed",
     "featured": true,
     "stack": [
       "ROS 2 Jazzy",
@@ -19,14 +19,14 @@
       "problem": "Create a reproducible driver-assistance simulation with a complete local road scene, camera, LiDAR and measurable motion and stopping behavior. Adapted from Viplav Setia’s original open-source ROS 2 ADAS demo.",
       "approach": "Camera images cross the ROS/Gazebo bridge and pass through bright lane-marking selection, grayscale conversion, blur, Canny edges, ROI masking, Hough segments and boundary fitting. Forward LiDAR scans feed a range adapter, warning and stop decisions, and a velocity gate. The gate blocks motion for close obstacles, invalid or stale range data and expired commands. The scene includes seven local models and a world; no external model downloads are required.",
       "quality": "Both C++ and Python passed the Gazebo Harmonic integration workflow on 12 December 2026, including SDF validation and real simulated camera, LiDAR, lane detection, driving and stopping checks. Recorded Python evidence: 21/21 sampled lane rows aligned on each side; 95th-percentile alignment errors of 0.5 px (left) and 2.5 px (right). At 4.500 m the warning appeared without a stop request. The stop zone was detected at 3.406 m; during a 1-second simulation-time hold, all 48 drive commands were zero despite continued forward requests, with 0.000 m odometry displacement. These results describe one controlled straight-road scenario, not road-ready safety performance. No automatic steering or object classification is implemented.",
-      "next": "Extend the controlled test scenarios to curved roads, different lighting, moving obstacles and more sensor failure conditions; continue documenting reproducible results. The private repository contains the detailed walkthrough and evidence."
+      "next": "Completed simulation scope. The repository retains the documented C++ and Python implementations, passing Gazebo workflows and recorded validation evidence. Additional scenarios would be a separate future extension."
     },
     "de": {
       "summary": "ROS-2- und Gazebo-Harmonic-Simulation zur kamerabasierten Spurerkennung, LiDAR-Abstandswarnung und abstandsabhängigen Stoppsteuerung. C++ und Python wurden mit realen Simulationssensordaten validiert.",
       "problem": "Eine reproduzierbare Fahrerassistenz-Simulation mit vollständiger lokaler Straßenszene, Kamera, LiDAR und messbarem Fahr- und Stoppverhalten entwickeln. Grundlage ist die ursprüngliche Open-Source-Demo von Viplav Setia.",
       "approach": "Kamerabilder werden über die ROS/Gazebo-Bridge übertragen. Helle Fahrbahnmarkierungen werden ausgewählt und mittels Graustufen, Glättung, Canny-Kanten, ROI-Maske, Hough-Transformation und Linienanpassung verarbeitet. Vorwärtsgerichtete LiDAR-Scans liefern Abstandsdaten für Warnung, Stoppentscheidung und Geschwindigkeitsfreigabe. Bei nahen Hindernissen, ungültigen oder veralteten Abstandsdaten und abgelaufenen Fahrbefehlen wird die Bewegung blockiert. Sieben lokale Modelle und eine Welt sind ohne externe Modell-Downloads verfügbar.",
       "quality": "Am 12. Dezember 2026 bestanden beide Implementierungen (C++ und Python) die Gazebo-Harmonic-Integrationstests einschließlich SDF-Validierung sowie Kamera-, LiDAR-, Spur-, Fahr- und Stopptests. Python-Messwerte: 21/21 untersuchte Bildzeilen je Spurseite korrekt ausgerichtet; 95. Perzentil des Ausrichtungsfehlers links 0,5 px, rechts 2,5 px. Bei 4,500 m erschien die Warnung ohne Stoppanforderung. Die Stoppzone wurde bei 3,406 m erkannt. Während einer simulierten Sekunde blieben trotz fortgesetzter Fahranforderungen alle 48 Antriebsbefehle bei null; Odometrieverschiebung 0,000 m. Die Ergebnisse gelten für ein kontrolliertes gerades Straßenszenario, nicht für den realen Straßenverkehr. Keine automatische Lenkung oder Objektklassifizierung.",
-      "next": "Tests auf Kurven, unterschiedliche Beleuchtung, bewegte Hindernisse und weitere Sensorfehler ausweiten. Das private Repository enthält die ausführliche Dokumentation und Messnachweise."
+      "next": "Simulationsumfang abgeschlossen. Das Repository enthält die dokumentierten C++- und Python-Implementierungen, erfolgreichen Gazebo-Workflows und Validierungsnachweise. Weitere Szenarien wären eine separate Erweiterung."
     },
     "repo": "ROS-ADAS",
     "private": true
@@ -58,7 +58,11 @@
       "next": "Hintergrundprozesse und Persistenz verbessern sowie unterstützte Medienabläufe auf Geräten testen."
     },
     "repo": "LocalMedia",
-    "private": true
+    "private": true,
+    "activity_snapshot": {
+      "pushed_at": "2026-12-05T08:28:44Z",
+      "checked_at": "2026-12-12T00:00:00Z"
+    }
   },
   {
     "id": "mockmcqexam",
