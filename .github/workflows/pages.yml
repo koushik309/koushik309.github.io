@@ -62,8 +62,8 @@ jobs:
                grep -Fq 'class="status completed"' /tmp/portfolio-adas.html &&
                grep -Fq 'data-filter="analysing"' /tmp/portfolio-en.html &&
                grep -Fq 'Problemanalyse' /tmp/portfolio-de.html &&
-               grep -Fq 'Planned project portfolio' /tmp/portfolio-en.html &&
-               grep -Fq 'Geplante Projekte' /tmp/portfolio-de.html &&
+               ! grep -Fq 'class="roadmap planned-roadmap"' /tmp/portfolio-en.html &&
+               ! grep -Fq 'class="roadmap planned-roadmap"' /tmp/portfolio-de.html &&
                curl -fsSL --max-time 20 "$base/projects/local-ai.html?v=$GITHUB_SHA" -o /tmp/local-ai.html &&
                grep -Fq 'ConceptAI' /tmp/local-ai.html &&
                curl -fsSL --max-time 20 "$base/projects/adaptive-copter.html?v=$GITHUB_SHA" -o /tmp/adaptive-copter.html &&
