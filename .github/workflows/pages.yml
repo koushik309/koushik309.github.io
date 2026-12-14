@@ -74,6 +74,10 @@ jobs:
                grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&
                grep -Fq 'data-status="closed"' /tmp/portfolio-en.html &&
                grep -Fq 'id="experience-philips"' /tmp/portfolio-en.html &&
+               grep -Fq 'DevOps and Automation Engineer' /tmp/portfolio-en.html &&
+               grep -Fq 'DevOps and Automation Engineer' /tmp/portfolio-de.html &&
+               ! grep -Fqi 'DevOps and Test Automation Engineer' /tmp/portfolio-en.html &&
+               ! grep -Fqi 'DevOps and Test Automation Engineer' /tmp/portfolio-de.html &&
                grep -Fq 'id="experience-innofarming"' /tmp/portfolio-en.html &&
                grep -Fq 'id="experience-wipro"' /tmp/portfolio-en.html &&
                grep -Fq 'Mar 2021' /tmp/portfolio-en.html &&
