@@ -3,7 +3,7 @@
     "id": "philips",
     "company": "Larsen & Toubro Technology Services",
     "client": "Philips Medical Systems",
-    "role": "DevOps and Automation Engineer",
+    "role": "DevOps and Test Automation Engineer",
     "start": "2025-06",
     "end": null,
     "location": {
@@ -162,6 +162,7 @@
       "de": "Siegen, Deutschland"
     },
     "stack": [
+      "Raspberry Pi",
       "Python",
       "C",
       "C++",
@@ -207,8 +208,15 @@
       }
     ],
     "en": {
-      "summary": "Developed embedded software, computer vision and connected data workflows for vertical farming, integrating sensor-equipped devices with software services, automated delivery and applied AI.",
+      "summary": "Built physical robotic systems and developed embedded software, computer vision and connected data workflows for vertical farming, integrating hardware with software services and automated delivery.",
       "groups": [
+        [
+          "Robotics & physical hardware",
+          [
+            "Built and ran Raspberry Pi based single-arm robots for cutting plant leaves, incorporating 3D-printed components.",
+            "Implemented arm and motor control, camera-based leaf detection and cutting commands, integrating perception with physical robot actions."
+          ]
+        ],
         [
           "Embedded systems & device integration",
           [
@@ -251,8 +259,15 @@
       ]
     },
     "de": {
-      "summary": "Entwicklung von Embedded Software, Computer Vision und vernetzten Datenprozessen für Vertical Farming mit Integration sensorbasierter Geräte, Softwaredienste, automatisierter Auslieferung und angewandter KI.",
+      "summary": "Aufbau physischer Robotersysteme sowie Entwicklung von Embedded Software, Computer Vision und vernetzten Datenprozessen für Vertical Farming mit Integration von Hardware, Softwarediensten und automatisierter Auslieferung.",
       "groups": [
+        [
+          "Robotik und reale Hardware",
+          [
+            "Einarmige Roboter auf Basis eines Raspberry Pi zum Schneiden von Pflanzenblättern gebaut und in Betrieb genommen; dabei auch Bauteile aus dem 3D-Drucker eingesetzt.",
+            "Arm- und Motorsteuerung, kamerabasierte Blatterkennung und Schneidbefehle implementiert und mit der Roboterhardware verbunden."
+          ]
+        ],
         [
           "Embedded Systems und Geräteintegration",
           [
@@ -373,3 +388,4 @@
     }
   }
 ]
+

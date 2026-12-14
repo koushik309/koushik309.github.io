@@ -144,6 +144,8 @@
     "de": "Embedded Systems & Edge Computing",
     "context": "professional",
     "skills": [
+      "Raspberry Pi",
+      "Arm and motor control",
       "Embedded Linux",
       "Yocto",
       "BSP",
@@ -161,13 +163,14 @@
       "Vitis"
     ],
     "desc": {
-      "en": "Hardware/software integration, embedded build environments and sensor communication.",
-      "de": "Hardware-/Softwareintegration, Embedded-Build-Umgebungen und Sensorkommunikation."
+      "en": "Physical robotic arm integration, embedded build environments and sensor communication, including Raspberry Pi based leaf-cutting robots at Innofarming.",
+      "de": "Integration physischer Roboterarme, Embedded-Build-Umgebungen und Sensorkommunikation, einschließlich Raspberry-Pi-basierter Roboter zum Schneiden von Pflanzenblättern bei Innofarming."
     },
     "evidence": [
       "philips",
       "innofarming"
-    ]
+    ],
+    "project": "plant-cutting-robot"
   },
   {
     "id": "robotics",
@@ -374,3 +377,4 @@
     ]
   }
 ]
+

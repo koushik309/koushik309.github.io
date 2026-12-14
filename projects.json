@@ -1,5 +1,49 @@
 [
   {
+    "id": "plant-cutting-robot",
+    "name": "Raspberry Pi Robotic Arm for Leaf Cutting",
+    "category": "embedded",
+    "status": "completed",
+    "featured": true,
+    "stack": [
+      "Raspberry Pi",
+      "Robotic arm",
+      "Computer vision",
+      "Motor control",
+      "3D-printed components"
+    ],
+    "en": {
+      "summary": "Built and ran a Raspberry Pi based robotic arm for cutting plant leaves at Innofarming, connecting camera-based leaf detection with arm and motor control.",
+      "problem": "Build a physical robotic system that uses visual information about plant leaves to perform a cutting task.",
+      "approach": "I implemented arm and motor control, camera-based leaf detection and cutting commands, then integrated the software with the physical arm. The assembly included 3D-printed components.",
+      "quality": "The robot ran on physical hardware and performed the leaf-cutting task. My contribution connected perception, embedded control and the cutting action in a working system.",
+      "quality_title": "Physical hardware result",
+      "next": "Professional robotics and embedded software work completed at Innofarming.",
+      "next_title": "Project context",
+      "diagram": [
+        "Camera",
+        "Leaf detection",
+        "Arm control",
+        "Cutting action"
+      ]
+    },
+    "de": {
+      "summary": "Bei Innofarming habe ich einen Roboterarm auf Basis eines Raspberry Pi zum Schneiden von Pflanzenblättern gebaut und in Betrieb genommen. Das System verbindet kamerabasierte Blatterkennung mit Arm- und Motorsteuerung.",
+      "problem": "Ein physisches Robotersystem entwickeln, das Bildinformationen über Pflanzenblätter für einen Schneidvorgang nutzt.",
+      "approach": "Ich implementierte die Arm- und Motorsteuerung, die kamerabasierte Blatterkennung und die Befehle für den Schneidvorgang. Anschließend integrierte ich die Software mit dem Roboterarm. Der Aufbau enthielt auch Bauteile aus dem 3D-Drucker.",
+      "quality": "Der Roboter lief auf realer Hardware und führte den Schneidvorgang aus. Mein Beitrag verband Bildverarbeitung, eingebettete Steuerung und die Schneidbewegung zu einem funktionsfähigen System.",
+      "quality_title": "Ergebnis auf realer Hardware",
+      "next": "Berufliche Arbeit im Bereich Robotik und Embedded Software bei Innofarming.",
+      "next_title": "Projektkontext",
+      "diagram": [
+        "Kamera",
+        "Blatterkennung",
+        "Armsteuerung",
+        "Schneiden"
+      ]
+    }
+  },
+  {
     "id": "adas",
     "name": "ROS-ADAS | Lane Detection & Braking Simulation",
     "category": "embedded",
@@ -30,6 +74,35 @@
     },
     "repo": "ROS-ADAS",
     "private": true
+  },
+  {
+    "id": "ros2-validation",
+    "name": "ROS2 Robot Validation",
+    "repo": "ros2-robot-validation",
+    "category": "embedded",
+    "status": "closed",
+    "featured": true,
+    "stack": [
+      "ROS 2",
+      "Python",
+      "Pydantic",
+      "Click",
+      "rosbag2"
+    ],
+    "en": {
+      "summary": "ROS 2 orchestration prototype for YAML-driven simulation runs, topic readiness and telemetry recording.",
+      "problem": "Explore repeatable robot test orchestration and traceable run artifacts.",
+      "approach": "A Click CLI loads a Pydantic specification, starts an external robot simulation, polls required ROS topics and optionally records rosbag2 data and logs.",
+      "quality": "Closed prototype: the motion-test descriptors are parsed but not evaluated. HIL, replay and automated metrics/reporting are not implemented. End-to-end simulator results have not been verified.",
+      "next": "Preserved as a documented reference snapshot; no further work planned for this scope."
+    },
+    "de": {
+      "summary": "ROS-2-Orchestrierungsprototyp für YAML-basierte Simulationsläufe, Topic-Verfügbarkeit und Telemetrie.",
+      "problem": "Wiederholbare Testabläufe und nachvollziehbare Artefakte untersuchen.",
+      "approach": "Eine Click-CLI lädt eine Pydantic-Spezifikation, startet eine externe Simulation, prüft ROS-Topics und zeichnet optional rosbag2-Daten sowie Logs auf.",
+      "quality": "Abgeschlossener Prototyp: Testparameter werden eingelesen, aber nicht ausgewertet. HIL, Replay, Metriken und Berichte fehlen. Keine bestätigten End-to-End-Simulationstests.",
+      "next": "Dokumentierter Referenzstand; keine weitere Entwicklung in diesem Umfang geplant."
+    }
   },
   {
     "id": "localmedia",
@@ -180,35 +253,6 @@
       "approach": "Definierte Ports prüfen, zugehörige Prozesse identifizieren und HTTP-Antworten analysieren.",
       "quality": "README dokumentiert konfigurierbare Portlisten und Plattformanforderungen. Für alle Funktionen können Administratorrechte erforderlich sein.",
       "next": "Projektumfang abgeschlossen; bleibt als Referenz für zukünftige Engineering-Projekte erhalten."
-    }
-  },
-  {
-    "id": "ros2-validation",
-    "name": "ROS2 Robot Validation",
-    "repo": "ros2-robot-validation",
-    "category": "embedded",
-    "status": "closed",
-    "featured": true,
-    "stack": [
-      "ROS 2",
-      "Python",
-      "Pydantic",
-      "Click",
-      "rosbag2"
-    ],
-    "en": {
-      "summary": "ROS 2 orchestration prototype for YAML-driven simulation runs, topic readiness and telemetry recording.",
-      "problem": "Explore repeatable robot test orchestration and traceable run artifacts.",
-      "approach": "A Click CLI loads a Pydantic specification, starts an external robot simulation, polls required ROS topics and optionally records rosbag2 data and logs.",
-      "quality": "Closed prototype: the motion-test descriptors are parsed but not evaluated. HIL, replay and automated metrics/reporting are not implemented. End-to-end simulator results have not been verified.",
-      "next": "Preserved as a documented reference snapshot; no further work planned for this scope."
-    },
-    "de": {
-      "summary": "ROS-2-Orchestrierungsprototyp für YAML-basierte Simulationsläufe, Topic-Verfügbarkeit und Telemetrie.",
-      "problem": "Wiederholbare Testabläufe und nachvollziehbare Artefakte untersuchen.",
-      "approach": "Eine Click-CLI lädt eine Pydantic-Spezifikation, startet eine externe Simulation, prüft ROS-Topics und zeichnet optional rosbag2-Daten sowie Logs auf.",
-      "quality": "Abgeschlossener Prototyp: Testparameter werden eingelesen, aber nicht ausgewertet. HIL, Replay, Metriken und Berichte fehlen. Keine bestätigten End-to-End-Simulationstests.",
-      "next": "Dokumentierter Referenzstand; keine weitere Entwicklung in diesem Umfang geplant."
     }
   },
   {
