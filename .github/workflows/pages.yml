@@ -4,6 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
+    # 23:00 local German time, including daylight saving changes.
     - cron: '0 23 * * *'
       timezone: 'Europe/Berlin'
 permissions:
@@ -62,13 +63,17 @@ jobs:
                grep -Fq 'all 48 drive commands were zero' /tmp/portfolio-adas.html &&
                grep -Fq 'class="status completed"' /tmp/portfolio-adas.html &&
                grep -Fq 'data-filter="analysing"' /tmp/portfolio-en.html &&
+               grep -Fq 'data-filter="active" aria-pressed="false">Working</button>' /tmp/portfolio-en.html &&
+               grep -Fq 'data-filter="active" aria-pressed="false">In Arbeit</button>' /tmp/portfolio-de.html &&
+               grep -Fq 'more than five days old' /tmp/portfolio-en.html &&
+               grep -Fq 'mehr als fünf Tage zurück' /tmp/portfolio-de.html &&
                grep -Fq 'Problemanalyse' /tmp/portfolio-de.html &&
                ! grep -Fq 'class="roadmap planned-roadmap"' /tmp/portfolio-en.html &&
                ! grep -Fq 'class="roadmap planned-roadmap"' /tmp/portfolio-de.html &&
                curl -fsSL --max-time 20 "$base/projects/local-ai.html?v=$GITHUB_SHA" -o /tmp/local-ai.html &&
                grep -Fq 'ConceptAI' /tmp/local-ai.html &&
                curl -fsSL --max-time 20 "$base/projects/adaptive-copter.html?v=$GITHUB_SHA" -o /tmp/adaptive-copter.html &&
-               grep -Fq 'class="status planned"' /tmp/adaptive-copter.html &&
+               grep -Fq 'Adaptive Copter Navigation' /tmp/adaptive-copter.html &&
                grep -Fq 'assets/projects/adas-clear.webp' /tmp/portfolio-adas.html &&
                grep -Fq 'assets/projects/localmedia-cassette.png' /tmp/portfolio-en.html &&
                grep -Fq 'data-status="completed"' /tmp/portfolio-en.html &&

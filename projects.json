@@ -319,7 +319,7 @@
     "repo": "adaptive-copter-navigation",
     "private": true,
     "category": "embedded",
-    "status": "planned",
+    "status": "active",
     "featured": false,
     "stack": [
       "ROS 2",

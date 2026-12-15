@@ -8,9 +8,9 @@ Bilingual static engineering portfolio. No runtime dependencies, trackers or pai
 - Build with Python 3.12: `python scripts/build.py`
 - Validate: `python scripts/check.py`
 - Preview: `python -m http.server 8000 --directory site`
-- GitHub Actions builds and deploys on main pushes and weekly metadata refreshes.
+- GitHub Actions builds and deploys on main pushes and nightly activity refreshes.
 
-Curated public repositories and explicitly requested private repository links are included. Private source code, employer-confidential data and CV PDFs are not published. The owner-requested professional contact email is displayed publicly. Status is manually maintained, and planned features are not represented as completed work. Additional learning repository links do not establish authorship. Review all public-facing content before use in applications.
+Curated public repositories and explicitly requested private repository links are included. Private source code, employer-confidential data and CV PDFs are not published. The owner-requested professional contact email is displayed publicly. Completion and other terminal statuses are manually maintained; activity states can update automatically, and planned features are not represented as completed work. Additional learning repository links do not establish authorship. Review all public-facing content before use in applications.
 
 GitHub Pages settings: Source = GitHub Actions. If needed, manually run the Verify and deploy portfolio workflow.
 
@@ -20,12 +20,15 @@ GitHub Pages settings: Source = GitHub Actions. If needed, manually run the Veri
 - The scheduled daily rebuild at 23:00 Europe/Berlin refreshes repository activity from the GitHub API. It does not rewrite descriptions or infer project completion.
 - For a new project or milestone, edit projects.json (both en and de), set a curated status, and add any approved images under site/assets/projects/. New projects also need a visual definition in scripts/build.py ; scripts/check.py derives the expected pages from projects.json. The build generates the project detail pages from the data.
 - Update experience.json, education.json or skills.json for career, academic or skills changes.
-- Private repository activity can be fetched server-side for explicitly enrolled active projects using the optional read-only Actions secret described below. Share only approved descriptions, screenshots and verified results. Never publish private source, tokens or confidential employer data.
+- Private repository activity can be fetched server-side for explicitly enrolled planned and active projects using the optional read-only Actions secret described below. Share only approved descriptions, screenshots and verified results. Never publish private source, tokens or confidential employer data.
 - Use the workflow's manual dispatch for an on-demand refresh. Check the Actions deployment result before sharing newly updated content.
 
-## Automatic idle status
+## Automatic project status
 
-- Only projects with base status `active` are eligible. More than 48 hours since the last GitHub repository push at the latest verified check gives the display state `analysing` (Analysing issues / Problemanalyse). A fresh push returns the display state to In development. Completed, closed, planned, documented and academic statuses are unchanged.
-- Public repositories use the unauthenticated GitHub repository metadata endpoint. For private active repositories, create a fine-grained GitHub personal access token restricted to the enrolled repositories (currently LocalMedia), with read-only Metadata permission. Add it to the portfolio repository's Settings → Secrets and variables → Actions as `PORTFOLIO_METADATA_TOKEN`. Do not put the token in source code or a chat. The build reads only repository metadata, not private source, and does not publish private timestamps from the API.
-- If live access is unavailable, the build uses an explicitly approved activity snapshot if present and evaluates it at its original check time, not the current clock. Without either, it leaves the base state unchanged. The included LocalMedia snapshot was checked on 12 December 2026; it is not a live feed. Status is an activity signal, not a diagnosis of software defects.
-- Run `python scripts/test_project_status.py` to verify the 48-hour boundary, automatic recovery, timezones and terminal states.
+- Every night the workflow is scheduled for 23:00 Europe/Berlin (CET in winter, CEST in summer). Actual execution may be delayed by GitHub Actions.
+- Projects with base status `planned`, `active` or `analysing` and an explicitly linked GitHub repository are evaluated against the most recent commit timestamp across all pushed branches. Any verified commit starts a planned project; a commit within the last five days gives Working / In Arbeit. More than five full days (120 hours) gives Analysing issues / Problemanalyse. A later commit restores Working. This counts repository commits, including contributor and automation commits; unpushed local commits are not visible.
+- Planned projects with no repository or no commits remain Planned. To enroll a new project, add its exact repository name as `repo` in projects.json (and `"private": true` if appropriate). No unrelated repositories are enrolled automatically. Completed, closed, documented and academic states are preserved.
+- Public repositories use the public GitHub API. For private planned and active repositories, restrict a fine-grained personal access token to LocalMedia, adaptive-copter-navigation and other explicitly enrolled private repositories. The commit and branch endpoints require read-only **Contents** access (Metadata read is automatic). Add or update the portfolio repository's Settings → Secrets and variables → Actions secret `PORTFOLIO_METADATA_TOKEN`. Never publish or share the token. The script reads branch and commit metadata only; private timestamps, commit messages, code and branch names are not written to the deployed site.
+- When live verification is unavailable, the build uses an explicitly approved historical activity snapshot, if present, at its original check time rather than advancing its clock; otherwise it preserves the curated base state. The previously recorded LocalMedia snapshot is historical, not live. Activity status is not a diagnosis of defects or a completion claim.
+- Adaptive Copter Navigation's curated status has been switched to active based on verified development work, so it does not revert to Planned if private access is temporarily unavailable.
+- Run `python scripts/test_project_status.py` to test the five-day boundary, planned activation, resumed activity, terminal states, missing metadata, timezones and multiple branches.
