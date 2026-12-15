@@ -49,12 +49,13 @@ def fmt_date(value, tr):
     year, month = value.split("-")
     return f'{tr["months"][int(month)-1]} {year}'
 
-def render_resume(lang, experience, education, skills, projects, email, linkedin, github, portfolio):
+def render_resume(lang, experience, education, skills, projects, email, linkedin, github, portfolio, revision=None):
     tr = LANG[lang]
     e = escape
     base = "../" if lang == "de" else ""
-    other_url = "../resume.html" if lang == "de" else "de/resume.html"
-    photo = f'<img class="resume-portrait" src="{base}assets/resume-portrait.jpg" alt="Bewerbungsfoto von Koushik Varma" width="512" height="520">' if lang == "de" else ""
+    version = f"?v={revision}" if revision else ""
+    other_url = ("../resume.html" if lang == "de" else "de/resume.html") + version
+    photo = f'<img class="resume-portrait" src="{base}assets/resume-portrait.jpg{version}" alt="Bewerbungsfoto von Koushik Varma" width="512" height="520">' if lang == "de" else ""
     roles = []
     for item in sorted(experience, key=lambda x: x["start"], reverse=True):
         group_points = item[lang]["groups"]
@@ -100,8 +101,8 @@ def render_resume(lang, experience, education, skills, projects, email, linkedin
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <title>{tr["title"]}</title>
-  <link rel="stylesheet" href="{base}assets/resume.css">
-  <script defer src="{base}assets/resume.js"></script>
+  <link rel="stylesheet" href="{base}assets/resume.css{version}">
+  <script defer src="{base}assets/resume.js{version}"></script>
 </head>
 <body>
   <div class="resume-toolbar">

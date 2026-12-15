@@ -78,10 +78,11 @@ jobs:
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-de.html &&
                grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-en.html &&
                grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-de.html &&
-               grep -Fq 'id="print-profile" href="resume.html?print=1"' /tmp/portfolio-en.html &&
-               grep -Fq 'id="print-profile" href="resume.html?print=1"' /tmp/portfolio-de.html &&
-               curl -fsSL --max-time 20 "$base/resume.html?v=$GITHUB_SHA" -o /tmp/resume-en.html &&
-               curl -fsSL --max-time 20 "$base/de/resume.html?v=$GITHUB_SHA" -o /tmp/resume-de.html &&
+               grep -Eq 'id="print-profile" href="resume\.html\?print=1&amp;v=[0-9a-f]{16}"' /tmp/portfolio-en.html &&
+               grep -Eq 'id="print-profile" href="resume\.html\?print=1&amp;v=[0-9a-f]{16}"' /tmp/portfolio-de.html &&
+               resume_revision="$(grep -Eo 'id="print-profile" href="resume\.html\?print=1&amp;v=[0-9a-f]{16}"' /tmp/portfolio-en.html | sed -E 's/.*v=([0-9a-f]{16})"/\1/')" &&
+               curl -fsSL --max-time 20 "$base/resume.html?print=1&v=$resume_revision" -o /tmp/resume-en.html &&
+               curl -fsSL --max-time 20 "$base/de/resume.html?print=1&v=$resume_revision" -o /tmp/resume-de.html &&
                grep -Fq 'Professional Experience' /tmp/resume-en.html &&
                grep -Fq 'Berufserfahrung' /tmp/resume-de.html &&
                grep -Fq 'German: B2–C1 (CEFR)' /tmp/resume-en.html &&
@@ -91,7 +92,7 @@ jobs:
                grep -Fq '>GitHub</a> | <a id="resume-link-linkedin"' /tmp/resume-de.html &&
                grep -Fq '>LinkedIn</a> | <a id="resume-link-portfolio"' /tmp/resume-de.html &&
                ! grep -Fq '<img ' /tmp/resume-en.html &&
-               grep -Fq 'src="../assets/resume-portrait.jpg"' /tmp/resume-de.html &&
+               grep -Fq "src=\"../assets/resume-portrait.jpg?v=$resume_revision\"" /tmp/resume-de.html &&
                curl -fsSL --max-time 20 "$base/assets/resume-portrait.jpg?v=$GITHUB_SHA" -o /tmp/resume-portrait.jpg &&
                test -s /tmp/resume-portrait.jpg &&
                grep -Fq 'id="engineering-projects"' /tmp/portfolio-en.html &&

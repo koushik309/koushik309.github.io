@@ -29,6 +29,9 @@ for (const prefix of ["", "de/"]) {
   assert.equal(auto.count(), 0);
   auto.loaded(); assert.equal(auto.count(), 1); assert.equal(auto.url(), url);
   auto.click(); assert.equal(auto.count(), 2);
+  const versioned = simulate(url + "?print=1&v=0123456789abcdef", "loading");
+  versioned.loaded(); assert.equal(versioned.count(), 1);
+  assert.equal(versioned.url(), url + "?v=0123456789abcdef");
   const alreadyLoaded = simulate(url + "?print=1", "complete");
   assert.equal(alreadyLoaded.count(), 1);
   const preview = simulate(url, "complete");

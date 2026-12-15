@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit,unquote
+from urllib.parse import urlsplit,unquote,parse_qs
+import re
 S=Path(__file__).resolve().parents[1]/'site'
 class Page(HTMLParser):
  def __init__(self): super().__init__(); self.refs=[]; self.ids=set(); self.lang=None; self.title=False; self.project_statuses=[]; self.planned_section=None; self.in_planned=False; self.linkedin=None; self.images=[]; self.print_href=None
@@ -34,6 +35,7 @@ for project in projects:
   expected.add(S/prefix/'projects'/f'{project["id"]}.html')
 assert set(pages)=={f.resolve() for f in expected},(len(pages),len(expected))
 priority={'active':0,'analysing':1,'completed':3}
+resume_versions=set()
 for path in (S/'index.html', S/'de/index.html'):
  p=pages[path.resolve()]
  assert len(p.project_statuses)==len(projects),path
@@ -44,12 +46,18 @@ for path in (S/'index.html', S/'de/index.html'):
  assert ranks==sorted(ranks),path
  assert p.planned_section==(True if collapsed else None),path
  assert p.linkedin=='https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/',path
- assert p.print_href=='resume.html?print=1',path
+ print_url=urlsplit(p.print_href)
+ params=parse_qs(print_url.query)
+ assert print_url.path=='resume.html' and params.get('print')==['1'],path
+ assert len(params.get('v',[]))==1 and re.fullmatch('[0-9a-f]{16}',params['v'][0]),path
+ resume_versions.add(params['v'][0])
  homepage=path.read_text(encoding='utf8')
  assert 'automation &amp; software delivery' in homepage,path
  assert '<b>inspiration:</b> &quot;I can do this, all day long&quot;' in homepage,path
  assert '<b>portfolio:</b> evolving' not in homepage,path
  print(f'Validated project order, collapsed planned projects and LinkedIn: {p.lang}')
+assert len(resume_versions)==1
+resume_version=next(iter(resume_versions))
 experience=json.loads((S.parent/'experience.json').read_text(encoding='utf8'))
 education=json.loads((S.parent/'education.json').read_text(encoding='utf8'))
 for lang,prefix in (('en',''),('de','de/')):
@@ -59,7 +67,10 @@ for lang,prefix in (('en',''),('de','de/')):
  assert {'resume-summary','resume-experience','resume-skills','resume-education','resume-projects','resume-languages','print-resume'} <= p.ids,path
  assert all('resume-role-'+x['id'] in p.ids for x in experience),path
  assert all('resume-education-'+x['id'] in p.ids for x in education),path
- assert p.images==(['../assets/resume-portrait.jpg'] if lang=='de' else []),path
+ assert p.images==([f'../assets/resume-portrait.jpg?v={resume_version}'] if lang=='de' else []),path
+ base='../' if lang=='de' else ''
+ other='../resume.html' if lang=='de' else 'de/resume.html'
+ assert all(f'{ref}?v={resume_version}' in p.refs for ref in (base+'assets/resume.css',base+'assets/resume.js',other)),path
  resume_html=path.read_text(encoding='utf8')
  for key,label,href in (
   ('github','GitHub','https://github.com/koushik309'),

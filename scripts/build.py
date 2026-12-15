@@ -1,4 +1,4 @@
-import json, html, pathlib, os, urllib.request
+import json, html, pathlib, os, urllib.request, hashlib
 R=pathlib.Path(__file__).resolve().parents[1]
 S=R/'site'
 projects=json.loads((R/'projects.json').read_text(encoding='utf8'))
@@ -147,6 +147,16 @@ priority={'active': 0, 'analysing': 1, 'completed': 3}
 visible_projects=sorted((p for p in projects if p['status']!='planned'), key=lambda p:priority.get(p['status'],2))
 planned_projects=[p for p in projects if p['status']=='planned']
 
+# The same revision is derived from both rendered resumes and their assets.
+# When any resume content or styling changes, the print URL changes as well.
+resume_inputs=(experience_data,education_data,skill_data,projects,contact_email,linkedin_url,gh,url)
+resume_digest=hashlib.sha256()
+for resume_lang in ('en','de'):
+ resume_digest.update(render_resume(resume_lang,*resume_inputs).encode('utf8'))
+for asset in ('resume.css','resume.js','resume-portrait.jpg'):
+ resume_digest.update((S/'assets'/asset).read_bytes())
+resume_revision=resume_digest.hexdigest()[:16]
+
 for lang,t in T.items():
  D=S/('de' if lang=='de' else '');(D/'projects').mkdir(parents=True,exist_ok=True)
  xp=experience_html(lang)
@@ -154,7 +164,7 @@ for lang,t in T.items():
  filters=''.join(f'<button class="filter" data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{t[k]}</button>' for k in ['all','devops','software','ai','embedded','active','analysing','documented','closed','academic','completed'])
  planned_section=(f'<details class="project-disclosure" id="planned-projects"><summary>{t["planned_section"]}</summary><div class="project-grid">{"".join(card(p,t,lang) for p in planned_projects)}</div></details>' if planned_projects else '')
  repo_list=''.join(f'<li><a href="{gh}/{esc(n)}">{esc(n)} ↗</a></li>' for n in extra)
- body=f'''<section class="hero"><div><div class="eyebrow">{t['intro']}</div><h1>{t['hi']}<br>Koushik <span>Varma.</span></h1><p class="role">{'Software Engineer' if lang=='en' else 'Softwareentwickler'}</p><p class="eyebrow">{'Robotics. Embedded systems. Test automation.' if lang=='en' else 'Robotik. Embedded Systems. Testautomatisierung.'}</p><p class="lead">{t['lead']}</p><div class="actions"><a class="btn primary" href="#projects">{t['explore']} →</a><a class="btn" href="{gh}">GitHub ↗</a><a class="btn" id="print-profile" href="resume.html?print=1">{t['profile']}</a></div></div><div class="terminal" aria-label="Engineering focus"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>engineering.yml</span></div><pre><b>engineer:</b> Koushik Varma
+ body=f'''<section class="hero"><div><div class="eyebrow">{t['intro']}</div><h1>{t['hi']}<br>Koushik <span>Varma.</span></h1><p class="role">{'Software Engineer' if lang=='en' else 'Softwareentwickler'}</p><p class="eyebrow">{'Robotics. Embedded systems. Test automation.' if lang=='en' else 'Robotik. Embedded Systems. Testautomatisierung.'}</p><p class="lead">{t['lead']}</p><div class="actions"><a class="btn primary" href="#projects">{t['explore']} →</a><a class="btn" href="{gh}">GitHub ↗</a><a class="btn" id="print-profile" href="resume.html?print=1&amp;v={resume_revision}">{t['profile']}</a></div></div><div class="terminal" aria-label="Engineering focus"><div class="terminal-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>engineering.yml</span></div><pre><b>engineer:</b> Koushik Varma
 <b>focus:</b>
   - robotics &amp; computer vision
   - embedded systems &amp; control
@@ -163,7 +173,7 @@ for lang,t in T.items():
   design → build → test → deploy
 <b>inspiration:</b> &quot;I can do this, all day long&quot;</pre></div></section><section class="section" id="projects"><div class="eyebrow">{t['projects']}</div><h2>{t['section']}</h2><p class="section-intro">{t['desc']}</p><div class="filters" aria-label="Project filters">{filters}</div><p class="note" aria-live="polite" data-count>{len(visible_projects)} / {len(visible_projects)}</p><div class="project-grid" id="engineering-projects">{''.join(card(p,t,lang) for p in visible_projects)}</div>{planned_section}<details class="project-disclosure"><summary>{t['other']}</summary><p class="note">{t['otherdesc']}</p><ul class="repo-list">{repo_list}</ul><a href="{gh}?tab=repositories">GitHub ↗</a></details></section><section class="section" id="experience"><div class="eyebrow">{t['experience']}</div><h2>{t['experience']}</h2><p class="section-intro">{t['expintro']}</p><div class="experience">{xp}</div></section><section class="section" id="education"><div class="eyebrow">{t['education']}</div><h2>{t['education']}</h2><p class="section-intro">{("Academic background in mechatronics and mechanical engineering, with research in computer vision and thermal systems." if lang=="en" else "Akademischer Hintergrund in Mechatronik und Maschinenbau mit Forschung in Computer Vision und thermischen Systemen.")}</p><div class="education-grid">{education_html(lang)}</div></section><section class="section" id="skills"><div class="eyebrow">{t['skills']}</div><h2>{t['skills']}</h2><p class="section-intro">{t['sintro']}</p>{skills}</section><section class="section contact" id="contact"><div><div class="eyebrow">{t['contact']}</div><h2>{t['connect']}</h2><p class="section-intro">{t['contacttext']}</p><p><a href="mailto:{esc(contact_email,quote=True)}">{esc(contact_email)}</a></p></div><div class="actions"><a class="btn primary" href="mailto:{esc(contact_email,quote=True)}">{'Email me' if lang=='en' else 'E-Mail schreiben'} ↗</a><a class="btn" href="{gh}">GitHub ↗</a><a class="btn" id="linkedin-contact" href="{esc(linkedin_url,quote=True)}">LinkedIn ↗</a></div></section>'''
  (D/'index.html').write_text(shell(lang,t['intro'],t['lead'],body),encoding='utf8')
- (D/'resume.html').write_text(render_resume(lang,experience_data,education_data,skill_data,projects,contact_email,linkedin_url,gh,url),encoding='utf8')
+ (D/'resume.html').write_text(render_resume(lang,*resume_inputs,revision=resume_revision),encoding='utf8')
  for p in projects:
   info=p[lang];repo=p.get('repo');link=f'<a class="btn primary" href="{gh}/{repo}">{(t["source"] + (" (access required)" if lang=="en" else " (Zugriff erforderlich)")) if p.get("private") else t["source"]} ↗</a>' if repo else ''
   body=f'<article class="detail"><a class="back" href="../index.html#projects">← {t["back"]}</a><div class="eyebrow">{t[p["category"]]}</div><h1>{esc(p["name"])}</h1>{status(p,t)}<p class="lead">{esc(info["summary"])}</p>{tags(p)}<div class="actions">{link}</div>{visual(p,lang,True)}'+''.join(f'<section class="panel"><h2>{esc(info.get(k+'_title',t[k]))}</h2><p>{esc(info[k])}</p></section>' for k in ['problem','approach','quality','next'])+'</article>'
