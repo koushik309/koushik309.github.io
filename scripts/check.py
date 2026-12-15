@@ -45,6 +45,10 @@ for path in (S/'index.html', S/'de/index.html'):
  assert p.planned_section==(True if collapsed else None),path
  assert p.linkedin=='https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/',path
  assert p.print_href=='resume.html?print=1',path
+ homepage=path.read_text(encoding='utf8')
+ assert 'automation &amp; software delivery' in homepage,path
+ assert '<b>inspiration:</b> &quot;I can do this, all day long&quot;' in homepage,path
+ assert '<b>portfolio:</b> evolving' not in homepage,path
  print(f'Validated project order, collapsed planned projects and LinkedIn: {p.lang}')
 experience=json.loads((S.parent/'experience.json').read_text(encoding='utf8'))
 education=json.loads((S.parent/'education.json').read_text(encoding='utf8'))
@@ -56,7 +60,15 @@ for lang,prefix in (('en',''),('de','de/')):
  assert all('resume-role-'+x['id'] in p.ids for x in experience),path
  assert all('resume-education-'+x['id'] in p.ids for x in education),path
  assert p.images==(['../assets/resume-portrait.jpg'] if lang=='de' else []),path
- assert 'https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/' in p.refs,path
+ resume_html=path.read_text(encoding='utf8')
+ for key,label,href in (
+  ('github','GitHub','https://github.com/koushik309'),
+  ('linkedin','LinkedIn','https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/'),
+  ('portfolio','Portfolio','https://koushik309.github.io'),
+ ):
+  assert f'id="resume-link-{key}" href="{href}">{label}</a>' in resume_html,path
+ assert ('German: B2–C1 (CEFR)' if lang=='en' else 'Deutsch: B2–C1 (GER)') in resume_html,path
+ assert 'B1 (Goethe)' not in resume_html,path
  print(f'Validated complete language-specific resume and photo policy: {lang}')
 for f,p in pages.items():
  for ref in p.refs:

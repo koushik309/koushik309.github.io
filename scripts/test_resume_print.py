@@ -30,6 +30,7 @@ for lang, prefix, required in (
         page_sizes = [(page.rect.width, page.rect.height) for page in doc]
         image_count = sum(len(page.get_images(full=True)) for page in doc)
         pages = len(doc)
+        uri_links = {link.get('uri', '').rstrip('/') for page in doc for link in page.get_links() if link.get('uri')}
         for index, page in enumerate(doc, 1):
             page.get_pixmap(matrix=fitz.Matrix(1.1, 1.1)).save(OUT / f"{lang}-page-{index}.png")
     normalized = " ".join(" ".join(fragments).split())
@@ -38,6 +39,10 @@ for lang, prefix, required in (
                   "Larsen & Toubro Technology Services", "Philips Medical Systems", "Innofarming",
                   "Wipro", "Vardhaman College of Engineering", "RAG", "koushikvarmaa0309@gmail.com"):
         assert value in normalized, (lang, value)
+    for label in ("GitHub", "LinkedIn", "Portfolio"):
+        assert label in normalized, (lang, label)
+    assert {"https://github.com/koushik309", "https://www.linkedin.com/in/koushik-varma-chittari-vuddanti", "https://koushik309.github.io"} <= uri_links, (lang, uri_links)
+    assert ("German: B2–C1 (CEFR)" if lang == "en" else "Deutsch: B2–C1 (GER)") in normalized, lang
     # Headings remain in reading order and each page contains actual text.
     heading_positions = [normalized.index(value) for value in required]
     assert heading_positions == sorted(heading_positions), lang

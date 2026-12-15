@@ -68,6 +68,12 @@ jobs:
                grep -Fq '<h2>Engineering-Projekte</h2>' /tmp/portfolio-de.html &&
                grep -Fq 'Robotics. Embedded systems. Test automation.' /tmp/portfolio-en.html &&
                grep -Fq 'Robotik. Embedded Systems. Testautomatisierung.' /tmp/portfolio-de.html &&
+               grep -Fq 'automation &amp; software delivery' /tmp/portfolio-en.html &&
+               grep -Fq 'automation &amp; software delivery' /tmp/portfolio-de.html &&
+               grep -Fq 'I can do this, all day long' /tmp/portfolio-en.html &&
+               grep -Fq 'I can do this, all day long' /tmp/portfolio-de.html &&
+               ! grep -Fq '<b>portfolio:</b> evolving' /tmp/portfolio-en.html &&
+               ! grep -Fq '<b>portfolio:</b> evolving' /tmp/portfolio-de.html &&
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-en.html &&
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-de.html &&
                grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-en.html &&
@@ -78,6 +84,12 @@ jobs:
                curl -fsSL --max-time 20 "$base/de/resume.html?v=$GITHUB_SHA" -o /tmp/resume-de.html &&
                grep -Fq 'Professional Experience' /tmp/resume-en.html &&
                grep -Fq 'Berufserfahrung' /tmp/resume-de.html &&
+               grep -Fq 'German: B2–C1 (CEFR)' /tmp/resume-en.html &&
+               grep -Fq 'Deutsch: B2–C1 (GER)' /tmp/resume-de.html &&
+               grep -Fq '>GitHub</a> | <a id="resume-link-linkedin"' /tmp/resume-en.html &&
+               grep -Fq '>LinkedIn</a> | <a id="resume-link-portfolio"' /tmp/resume-en.html &&
+               grep -Fq '>GitHub</a> | <a id="resume-link-linkedin"' /tmp/resume-de.html &&
+               grep -Fq '>LinkedIn</a> | <a id="resume-link-portfolio"' /tmp/resume-de.html &&
                ! grep -Fq '<img ' /tmp/resume-en.html &&
                grep -Fq 'src="../assets/resume-portrait.jpg"' /tmp/resume-de.html &&
                curl -fsSL --max-time 20 "$base/assets/resume-portrait.jpg?v=$GITHUB_SHA" -o /tmp/resume-portrait.jpg &&

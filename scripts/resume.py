@@ -9,7 +9,7 @@ LANG = {
         "skills": "Technical Skills", "education": "Education", "projects": "Selected Projects",
         "languages": "Languages", "client": "Client", "present": "Present", "thesis": "Thesis",
         "summary": "Software engineer with 6+ years of professional experience in DevOps, software automation, embedded systems, robotics, data engineering and applied AI. Develops Python and C/C++ software, scalable CI/CD workflows, monitoring and connected services. Experienced in physical robotic hardware, computer vision, cloud deployment, technical design and component ownership.",
-        "language_text": "English: B2 (CEFR); German: B1 (Goethe); Telugu: native; Hindi: proficient.",
+        "language_text": "English: B2 (CEFR); German: B2–C1 (CEFR); Telugu: native; Hindi: proficient.",
         "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     },
     "de": {
@@ -19,7 +19,7 @@ LANG = {
         "skills": "Technische Kenntnisse", "education": "Ausbildung", "projects": "Ausgewählte Projekte",
         "languages": "Sprachen", "client": "Kunde", "present": "Heute", "thesis": "Abschlussarbeit",
         "summary": "Softwareentwickler mit mehr als sechs Jahren Berufserfahrung in DevOps, Softwareautomatisierung, Embedded Systems, Robotik, Data Engineering und angewandter KI. Entwicklung von Python- und C/C++-Software, CI/CD-Workflows, Monitoring und vernetzten Diensten. Erfahrung mit realer Roboterhardware, Computer Vision, Cloud-Deployment, technischem Design und Komponentenverantwortung.",
-        "language_text": "Deutsch: B1 (Goethe); Englisch: B2 (GER/CEFR); Telugu: Muttersprache; Hindi: gute Kenntnisse.",
+        "language_text": "Deutsch: B2–C1 (GER); Englisch: B2 (GER/CEFR); Telugu: Muttersprache; Hindi: gute Kenntnisse.",
         "months": ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
     },
 }
@@ -113,8 +113,7 @@ def render_resume(lang, experience, education, skills, projects, email, linkedin
     <div class="resume-header{" with-portrait" if photo else ""}">
       <h1>Koushik Varma</h1>
       <p class="resume-headline">{tr["role"]}</p>
-      <p class="resume-contact"><a href="mailto:{e(email, quote=True)}">{e(email)}</a> | <a href="{e(github, quote=True)}">github.com/koushik309</a></p>
-      <p class="resume-contact"><a href="{e(linkedin, quote=True)}">linkedin.com/in/koushik-varma-chittari-vuddanti/</a> | <a href="{e(portfolio, quote=True)}">koushik309.github.io</a></p>
+      <p class="resume-contact"><a href="mailto:{e(email, quote=True)}">{e(email)}</a> | <a id="resume-link-github" href="{e(github, quote=True)}">GitHub</a> | <a id="resume-link-linkedin" href="{e(linkedin, quote=True)}">LinkedIn</a> | <a id="resume-link-portfolio" href="{e(portfolio, quote=True)}">Portfolio</a></p>
       {photo}
     </div>
     <section id="resume-summary"><h2>{tr["summary_title"]}</h2><p>{tr["summary"]}</p></section>
