@@ -51,12 +51,20 @@ jobs:
             if curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/?v=$GITHUB_SHA" -o /tmp/portfolio-en.html &&
                curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/de/?v=$GITHUB_SHA" -o /tmp/portfolio-de.html &&
                grep -q 'KV<span>.</span>engineering' /tmp/portfolio-en.html &&
-               grep -q 'Selected engineering work' /tmp/portfolio-en.html &&
-               grep -q 'Ausgewählte Projekte' /tmp/portfolio-de.html &&
+               grep -Fq '<h2>Engineering Work</h2>' /tmp/portfolio-en.html &&
+               grep -Fq '<h2>Engineering-Projekte</h2>' /tmp/portfolio-de.html &&
                grep -Fq 'Robotics. Embedded systems. Test automation.' /tmp/portfolio-en.html &&
                grep -Fq 'Robotik. Embedded Systems. Testautomatisierung.' /tmp/portfolio-de.html &&
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-en.html &&
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-de.html &&
+               grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-de.html &&
+               grep -Fq 'id="engineering-projects"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="engineering-projects"' /tmp/portfolio-de.html &&
+               ! grep -Fq 'data-filter="planned"' /tmp/portfolio-en.html &&
+               ! grep -Fq 'data-filter="planned"' /tmp/portfolio-de.html &&
+               ! grep -Eq '<details[^>]*id="planned-projects"[^>]*open' /tmp/portfolio-en.html &&
+               ! grep -Eq '<details[^>]*id="planned-projects"[^>]*open' /tmp/portfolio-de.html &&
                grep -Fq 'https://github.com/koushik309/LocalMedia' /tmp/portfolio-en.html &&
                grep -Fq 'https://github.com/koushik309/ROS-ADAS' /tmp/portfolio-en.html &&
                curl -fsSL --max-time 20 "$base/projects/adas.html?v=$GITHUB_SHA" -o /tmp/portfolio-adas.html &&

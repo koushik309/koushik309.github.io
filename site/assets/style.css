@@ -14,3 +14,5 @@
 .status.analysing{color:#eabf6b}html[data-theme=light] .status.analysing{color:#8a550c}
 
 
+
+.project-disclosure{margin-top:30px}.project-disclosure>summary{cursor:pointer;font-weight:650}.project-disclosure>.project-grid{margin-top:16px}
