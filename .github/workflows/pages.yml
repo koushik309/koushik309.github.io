@@ -85,6 +85,15 @@ jobs:
                curl -fsSL --max-time 20 "$base/de/resume.html?print=1&v=$resume_revision" -o /tmp/resume-de.html &&
                grep -Fq 'Professional Experience' /tmp/resume-en.html &&
                grep -Fq 'Berufserfahrung' /tmp/resume-de.html &&
+               grep -Fq '<h3>DevOps- und Automatisierungsingenieur</h3>' /tmp/resume-de.html &&
+               grep -Fq '<h3>Entwickler für eingebettete Systeme</h3>' /tmp/resume-de.html &&
+               grep -Fq '<h3>Projektingenieur / Full-Stack-Entwickler</h3>' /tmp/resume-de.html &&
+               grep -Fq 'Modulare Architektur' /tmp/resume-de.html &&
+               grep -Fq 'Vektordatenbanken' /tmp/resume-de.html &&
+               grep -Fq 'ROS-ADAS – Spurerkennung und Bremssimulation' /tmp/resume-de.html &&
+               ! grep -Fq '<h3>DevOps and Automation Engineer</h3>' /tmp/resume-de.html &&
+               ! grep -Fq 'Modular architecture' /tmp/resume-de.html &&
+               grep -Fq '<h3>DevOps and Automation Engineer</h3>' /tmp/resume-en.html &&
                grep -Fq 'German: B2–C1 (CEFR)' /tmp/resume-en.html &&
                grep -Fq 'Deutsch: B2–C1 (GER)' /tmp/resume-de.html &&
                grep -Fq '>GitHub</a> | <a id="resume-link-linkedin"' /tmp/resume-en.html &&

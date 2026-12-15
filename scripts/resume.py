@@ -14,12 +14,12 @@ LANG = {
     },
     "de": {
         "title": "Koushik Varma - Lebenslauf", "role": "Softwareentwickler",
-        "back": "Zum Portfolio", "print": "Drucken / Als PDF speichern", "other": "English",
+        "back": "Zum Portfolio", "print": "Drucken / Als PDF speichern", "other": "Englisch",
         "summary_title": "Kurzprofil", "experience": "Berufserfahrung",
         "skills": "Technische Kenntnisse", "education": "Ausbildung", "projects": "Ausgewählte Projekte",
         "languages": "Sprachen", "client": "Kunde", "present": "Heute", "thesis": "Abschlussarbeit",
-        "summary": "Softwareentwickler mit mehr als sechs Jahren Berufserfahrung in DevOps, Softwareautomatisierung, Embedded Systems, Robotik, Data Engineering und angewandter KI. Entwicklung von Python- und C/C++-Software, CI/CD-Workflows, Monitoring und vernetzten Diensten. Erfahrung mit realer Roboterhardware, Computer Vision, Cloud-Deployment, technischem Design und Komponentenverantwortung.",
-        "language_text": "Deutsch: B2–C1 (GER); Englisch: B2 (GER/CEFR); Telugu: Muttersprache; Hindi: gute Kenntnisse.",
+        "summary": "Softwareentwickler mit mehr als sechs Jahren Berufserfahrung in DevOps, Softwareautomatisierung, eingebetteten Systemen, Robotik, Datenverarbeitung und angewandter künstlicher Intelligenz. Schwerpunkte sind die Entwicklung mit Python und C/C++, durchgängige CI/CD-Prozesse, Systemüberwachung und vernetzte Dienste. Erfahrung in der Integration realer Roboter, maschineller Bildverarbeitung, Cloud-Bereitstellung, technischem Entwurf und Komponentenverantwortung.",
+        "language_text": "Deutsch: B2–C1 (GER); Englisch: B2 (GER); Telugu: Muttersprache; Hindi: gute Kenntnisse.",
         "months": ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
     },
 }
@@ -34,11 +34,11 @@ EXTRA_HIGHLIGHTS = {
 # Technical categories are consolidated for a concise, readable, text-only CV.
 SKILL_GROUPS = [
     (("programming", "integration"), ("Programming & APIs", "Programmierung & Schnittstellen"), 7),
-    (("delivery", "cloud"), ("DevOps & Cloud", "DevOps & Cloud"), 9),
+    (("delivery", "cloud"), ("DevOps & Cloud", "DevOps und Cloud-Infrastruktur"), 9),
     (("test", "reliability"), ("Testing & Reliability", "Tests & Zuverlässigkeit"), 7),
-    (("embedded", "robotics"), ("Embedded & Robotics", "Embedded Systems & Robotik"), 12),
-    (("data", "ai"), ("Data Engineering & AI", "Data Engineering & KI"), 8),
-    (("vision", "security"), ("Vision, ML & Security", "Computer Vision, ML & Sicherheit"), 7),
+    (("embedded", "robotics"), ("Embedded & Robotics", "Eingebettete Systeme und Robotik"), 12),
+    (("data", "ai"), ("Data Engineering & AI", "Datenverarbeitung und KI"), 8),
+    (("vision", "security"), ("Vision, ML & Security", "Bildverarbeitung, maschinelles Lernen und Sicherheit"), 7),
     (("frontend", "leadership"), ("Application Development & Ownership", "Anwendungsentwicklung & Verantwortung"), 5),
 ]
 PROJECT_IDS = ("adas", "adaptive-copter", "health-monitor", "api-port-detector")
@@ -67,7 +67,8 @@ def render_resume(lang, experience, education, skills, projects, email, linkedin
         # Existing verified achievements are retained, without decorative badges.
         impact = "; ".join(f'{e(x["value"])} {e(x[lang])}' for x in item.get("impact", []))
         achievement = f'<p class="resume-achievement">{impact}</p>' if impact else ""
-        roles.append(f'<article class="resume-role" id="resume-role-{e(item["id"])}"><h3>{e(item["role"])}</h3><p class="role-meta">{e(item["company"])}{client} | {e(item["location"][lang])} | {e(dates)}</p>{achievement}<ul>{bullets}</ul></article>')
+        roles.append(f'<article class="resume-role" id="resume-role-{e(item["id"])}"><h3>{e(item["role_de"] if lang == "de" else item["role"])}</h3><p class="role-meta">{e(item["company"])}{client} | {e(item["location"][lang])} | {e(dates)}</p>{achievement}<ul>{bullets}</ul></article>')
+    skill_key = "skills_de" if lang == "de" else "skills"
     skill_by_id = {s["id"]: s for s in skills}
     skill_rows = []
     used = set()
@@ -76,12 +77,12 @@ def render_resume(lang, experience, education, skills, projects, email, linkedin
         for key in ids:
             if key in skill_by_id:
                 used.add(key)
-                terms.extend(skill_by_id[key]["skills"][:limit])
+                terms.extend(skill_by_id[key][skill_key][:limit])
         if terms:
             skill_rows.append(f'<p><strong>{e(labels[lang == "de"])}:</strong> {e(", ".join(dict.fromkeys(terms)))}</p>')
     for s in skills:
         if s["id"] not in used:
-            skill_rows.append(f'<p><strong>{e(s[lang])}:</strong> {e(", ".join(s["skills"]))}</p>')
+            skill_rows.append(f'<p><strong>{e(s[lang])}:</strong> {e(", ".join(s[skill_key]))}</p>')
     academics = []
     for item in education:
         academics.append(f'<article class="resume-degree" id="resume-education-{e(item["id"])}"><h3>{e(item["degree"][lang])}</h3><p class="role-meta">{e(item["institution"])} | {e(item["location"][lang])} | {e(item["period"][lang])}</p><p><strong>{tr["thesis"]}:</strong> {e(item["thesis"][lang])}</p></article>')
@@ -90,7 +91,7 @@ def render_resume(lang, experience, education, skills, projects, email, linkedin
     for key in PROJECT_IDS:
         p = project_by_id.get(key)
         if p and p["status"] not in ("planned", "closed"):
-            selected.append(f'<li><strong><a href="projects/{e(p["id"])}.html">{e(p["name"])}</a>:</strong> {e(p[lang]["summary"])}</li>')
+            selected.append(f'<li><strong><a href="projects/{e(p["id"])}.html">{e(p["name_de"] if lang == "de" else p["name"])}</a>:</strong> {e(p[lang]["summary"])}</li>')
     project_section = f'<section id="resume-projects"><h2>{tr["projects"]}</h2><ul>{"".join(selected)}</ul></section>' if selected else ""
     # Public contact details only. Phone numbers and street addresses from private
     # application documents are deliberately not copied to a public website.

@@ -16,7 +16,7 @@
     },
     "thesis": {
       "en": "Development of a computer vision algorithm using machine learning to analyse plant growth and a retrieval-augmented generation (RAG) application to provide users with relevant recommendations.",
-      "de": "Entwicklung eines Computer-Vision-Algorithmus mit Machine Learning zur Analyse des Pflanzenwachstums sowie einer Anwendung mit Retrieval-Augmented Generation (RAG), die Nutzern relevante Empfehlungen bereitstellt."
+      "de": "Entwicklung eines Algorithmus zur Analyse des Pflanzenwachstums mittels maschineller Bildverarbeitung und maschinellen Lernens sowie einer Anwendung mit abrufgestützter Generierung (RAG), die Nutzern relevante Empfehlungen bereitstellt."
     },
     "areas": {
       "en": [

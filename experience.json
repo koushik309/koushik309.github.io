@@ -105,51 +105,52 @@
         [
           "DevOps, Build- und Release-Engineering",
           [
-            "Entwicklung und Pflege von CI/CD-Pipelines für mehrere Repositories mit wiederverwendbaren GitHub-Actions-Workflows und Jenkins-Automatisierung für Builds, Tests und Release-Vorbereitung.",
-            "Arbeit mit GitLab, Gerrit, Bazel, CMake und Artifactory für Versionsverwaltung, Builds und Artefakte sowie Terraform und Ansible zur Infrastruktur- und Umgebungsautomatisierung.",
-            "Integration automatisierter Qualitätsprüfungen, Testberichte und Build-Artefakte in Lieferprozesse; Analyse fehlerhafter Builds, Abhängigkeiten und Konfigurationen."
+            "Entwicklung und Pflege von CI/CD-Pipelines für mehrere Repositories; mit wiederverwendbaren GitHub-Actions-Arbeitsabläufen und Jenkins Builds, Tests und Softwarefreigaben automatisiert.",
+            "Einsatz von GitLab, Gerrit, Bazel, CMake und Artifactory für Versionsverwaltung, Builds und Artefakte; Automatisierung von Infrastruktur und Umgebungen mit Terraform und Ansible.",
+            "Integration automatisierter Qualitätsprüfungen, Testberichte und Build-Artefakte in die Softwareauslieferung; Analyse fehlerhafter Builds, Abhängigkeiten und Konfigurationen."
           ]
         ],
         [
           "Softwareentwicklung und Komponentenverantwortung",
           [
-            "Verantwortung für eine Monitoring-Komponente von Anforderungen und technischem Design über Implementierung und automatisierte Tests bis zu Deployment und Fehleranalyse.",
-            "Entwicklung modularer Python-Werkzeuge sowie REST-/SSH-Automatisierung für Gerätekonfiguration, Software-Updates, Statusabfragen und Diagnose; Einsatz von gRPC in Monitoring-Werkzeugen.",
-            "Analyse von Linux- und Windows-Diensten, Schnittstellen, Berechtigungen, Konfigurationen und Logs zur Behebung von Komponentenfehlern."
+            "Verantwortung für eine Komponente zur Systemüberwachung von der Anforderungsanalyse und dem technischen Entwurf über die Umsetzung und Tests bis zur Bereitstellung und Fehleranalyse.",
+            "Entwicklung modularer Python-Werkzeuge sowie REST- und SSH-Automatisierung zur Gerätekonfiguration, Softwareaktualisierung, Statusabfrage und Diagnose; Einsatz von gRPC zur Systemüberwachung.",
+            "Analyse von Linux- und Windows-Diensten, Schnittstellen, Berechtigungen, Konfigurationen und Protokolldaten zur Behebung von Komponentenfehlern."
           ]
         ],
         [
           "Testautomatisierung und Embedded-Validierung",
           [
-            "Entwicklung wiederverwendbarer Python-, pytest- und pytest-bdd-Tests für Funktions-, Integrations- und Regressionstests; Unterstützung hardwarenaher Testumgebungen und reproduzierbarer QEMU-/VMware-Setups.",
-            "Arbeit mit Embedded Linux und Yocto-Build-Konfigurationen, Recipes, Images, BSP-Integration, Kernel-Konfiguration, Device Trees und treibernaher Validierung.",
-            "Einsatz von OpenCV, NumPy und NeuroKit2 zur Validierung von Signal- und Kurvenverläufen; Erstellung von Testnachweisen, Berichten und Qualitätskennzahlen."
+            "Entwicklung wiederverwendbarer Tests mit Python, pytest und pytest-bdd für Funktions-, Integrations- und Regressionstests; Unterstützung hardwarenaher Tests und reproduzierbarer QEMU- und VMware-Umgebungen.",
+            "Arbeit mit Embedded Linux und Yocto-Konfigurationen, BitBake-Rezepten, Systemabbildern, BSP-Integration, Kernel-Konfiguration, Gerätebäumen und treibernaher Validierung.",
+            "Einsatz von OpenCV, NumPy und NeuroKit2 zur Validierung von Signalverläufen; Erstellung von Testnachweisen, Berichten und Qualitätskennzahlen."
           ]
         ],
         [
           "Zuverlässigkeit, Netzwerke und Sicherheit",
           [
-            "Ursachenanalyse von Software-, Infrastruktur- und Kommunikationsproblemen mit TCP/IP, DNS, curl, Wireshark, SSH und Linux-/Windows-Diagnose.",
-            "Fehleranalyse bei REST-Endpunkten, Zertifikaten, TLS-/HTTPS-Kommunikation, Zugangsdaten und Dienstberechtigungen.",
-            "Arbeit mit PKI, Zertifizierungsstellen und Hardware Security Modules für Softwarelizenzierung zur Freischaltung unterstützter Gerätefunktionen."
+            "Ursachenanalyse von Software-, Infrastruktur- und Kommunikationsproblemen mithilfe von TCP/IP, DNS, curl, Wireshark, SSH sowie Linux- und Windows-Diagnosewerkzeugen.",
+            "Fehleranalyse bei REST-Endpunkten, Zertifikaten, TLS-/HTTPS-Verbindungen, Zugangsdaten und Dienstberechtigungen.",
+            "Einsatz von PKI, Zertifizierungsstellen und Hardware-Sicherheitsmodulen (HSM) zur Softwarelizenzierung und Freischaltung unterstützter Gerätefunktionen."
           ]
         ],
         [
           "Data Engineering und angewandte KI",
           [
-            "Einsatz fortgeschrittener SQL-Abfragen und Data-Warehousing-Ansätze zur Speicherung und Analyse von Anwendungs- und Diagnoselogs.",
-            "Entwicklung KI-gestützter Agenten zur Analyse von CI/CD-Fehlern und Logs mit Claude Code/API-gestützten Abläufen und GitHub Copilot; Prüfung generierter Vorschläge und Ergebnisse."
+            "Fortgeschrittene SQL-Abfragen und Data-Warehouse-Verfahren zur Speicherung und Analyse von Anwendungs- und Diagnoseprotokollen.",
+            "Entwicklung KI-gestützter Agenten zur Analyse von CI/CD-Fehlern und Protokolldaten mit Claude Code, API-gestützten Abläufen und GitHub Copilot; Überprüfung generierter Vorschläge und Ergebnisse."
           ]
         ],
         [
           "Technische Verantwortung und Zusammenarbeit",
           [
-            "Mentoring von Nachwuchsentwicklern sowie Mitwirkung an technischen Designentscheidungen, Implementierungsreviews, Fehleranalyse und Wissensaustausch.",
-            "Zusammenarbeit mit Software-, Test- und Infrastrukturteams zur Abstimmung von Validierung und Auslieferung im sicherheitskritischen Medizintechnik-Umfeld."
+            "Betreuung von Nachwuchsentwicklern sowie Mitwirkung an technischen Entwurfsentscheidungen, Codeüberprüfungen, Fehleranalyse und Wissensaustausch.",
+            "Zusammenarbeit mit Software-, Test- und Infrastrukturteams zur Abstimmung von Validierung und Auslieferung im sicherheitskritischen Medizintechnikumfeld."
           ]
         ]
       ]
-    }
+    },
+    "role_de": "DevOps- und Automatisierungsingenieur"
   },
   {
     "id": "innofarming",
@@ -199,7 +200,7 @@
       {
         "value": "30%",
         "en": "Shorter release cycles",
-        "de": "Kürzere Release-Zyklen"
+        "de": "Kürzere Freigabezyklen"
       },
       {
         "value": "25%",
@@ -264,51 +265,52 @@
         [
           "Robotik und reale Hardware",
           [
-            "Einarmige Roboter auf Basis eines Raspberry Pi zum Schneiden von Pflanzenblättern gebaut und in Betrieb genommen; dabei auch Bauteile aus dem 3D-Drucker eingesetzt.",
-            "Arm- und Motorsteuerung, kamerabasierte Blatterkennung und Schneidbefehle implementiert und mit der Roboterhardware verbunden."
+            "Aufbau und Inbetriebnahme einarmiger Roboter auf Basis von Raspberry Pi zum Schneiden von Pflanzenblättern; Einsatz von Bauteilen aus dem 3D-Drucker.",
+            "Implementierung der Arm- und Motorsteuerung, kamerabasierten Blatterkennung und Schneidbefehle sowie Integration in die Roboterhardware."
           ]
         ],
         [
           "Embedded Systems und Geräteintegration",
           [
-            "Entwicklung von Python- und C/C++-Software für sensorbasierte Agrarsysteme sowie Integration eingebetteter Geräte über UART, SPI und I²C.",
-            "Arbeit mit ESP32, Arduino, FreeRTOS, Embedded Linux, Yocto-Recipes, BSPs, Device Trees, Kernel-Konfiguration und Treiberintegration; FPGA-/MPSoC-Entwicklung mit AMD-Xilinx Kria KV260 und Vitis untersucht.",
-            "Integration von Gerätetelemetrie und Diensten über MQTT und REST; Arbeit mit PKI, Zertifizierungsstellen und HSM-gestützter Softwarelizenzierung zur Freischaltung von Hardwarefunktionen."
+            "Entwicklung von Python- und C/C++-Software für sensorbasierte Agrarsysteme und Integration eingebetteter Geräte über UART, SPI und I²C.",
+            "Arbeit mit ESP32, Arduino, FreeRTOS, Embedded Linux, Yocto-Rezepten, BSPs, Gerätebäumen, Kernel-Konfiguration und Treiberintegration; Untersuchung der FPGA-/MPSoC-Entwicklung mit AMD-Xilinx Kria KV260 und Vitis.",
+            "Integration von Gerätetelemetrie und Diensten über MQTT und REST; Einsatz von PKI, Zertifizierungsstellen und HSM-gestützter Softwarelizenzierung zur Freischaltung von Hardwarefunktionen."
           ]
         ],
         [
           "Computer Vision und Automatisierung",
           [
-            "Entwicklung von Bildverarbeitung mit Python und OpenCV für Pflanzenanalyse, Objekterkennung, Segmentierung und Bildklassifikation.",
+            "Entwicklung von Bildverarbeitungsverfahren mit Python und OpenCV zur Pflanzenanalyse, Objekterkennung, Segmentierung und Bildklassifikation.",
             "Verknüpfung von Bild- und Sensordaten in automatisierten Abläufen zur Pflanzenüberwachung und Unterstützung landwirtschaftlicher Prozesse.",
-            "Zusammenarbeit zwischen Embedded-, Computer-Vision- und Anwendungsentwicklung zur Integration von Wahrnehmungs- und Gerätesoftware."
+            "Zusammenarbeit mit Teams für eingebettete Systeme, Bildverarbeitung und Anwendungsentwicklung zur Integration von Wahrnehmungs- und Gerätesoftware."
           ]
         ],
         [
           "DevOps, Cloud-Deployment und Tests",
           [
-            "Aufbau und Optimierung Docker-basierter Deployments und CI/CD-Workflows mit einem Beitrag zu 30 % kürzeren Release-Zyklen und 25 % geringeren Fehlerraten.",
-            "Deployment von Kubernetes-Diensten für Erzeugerabrechnung und landwirtschaftliche Warenprozesse; Integration von Diensten und Gerätedaten über APIs.",
-            "Automatisierte Blackbox- und Whitebox-Tests mit pytest sowie Monitoring von Software und Pipelines mit Prometheus und Grafana."
+            "Aufbau und Optimierung Docker-basierter Bereitstellungsverfahren und CI/CD-Arbeitsabläufe; Beitrag zu 30 % kürzeren Freigabezyklen und 25 % geringeren Fehlerraten.",
+            "Bereitstellung von Kubernetes-Diensten zur Erzeugerabrechnung und Abwicklung landwirtschaftlicher Warenprozesse; Integration von Diensten und Gerätedaten über APIs.",
+            "Automatisierte Blackbox- und Whitebox-Tests mit pytest sowie Überwachung von Software und Pipelines mit Prometheus und Grafana."
           ]
         ],
         [
           "Data Engineering und angewandte KI",
           [
-            "Entwicklung von ETL-/ELT- sowie Bild- und Sensordatenpipelines mit fortgeschrittenem SQL, Data Warehousing, PySpark und Databricks zur Bildsortierung und -klassifikation.",
-            "Entwicklung eines RAG-Assistenten für Fragen zur Pflanzengesundheit mit bildbezogenen Daten, Vektordatenbanken und Retrieval relevanter Probleme und Vorsichtsmaßnahmen.",
-            "Einsatz KI-gestützter Entwicklungswerkzeuge wie GitHub Copilot und Claude Code in Softwareentwicklungsprozessen."
+            "Entwicklung von ETL-/ELT-Pipelines für Bild- und Sensordaten mit fortgeschrittenem SQL, Data-Warehouse-Verfahren, PySpark und Databricks zur Bildsortierung und -klassifikation.",
+            "Entwicklung eines RAG-Assistenten für Fragen zur Pflanzengesundheit mit bildbezogenen Daten, Vektordatenbanken und dem Abruf relevanter Probleme und Vorsichtsmaßnahmen.",
+            "Einsatz KI-gestützter Entwicklungswerkzeuge wie GitHub Copilot und Claude Code in der Softwareentwicklung."
           ]
         ],
         [
           "Anwendungsintegration und Zusammenarbeit",
           [
-            "Arbeit an REST-/MQTT-Dienstintegration und Angular-basierten Benutzerfunktionen zur Verbindung von Daten- und Geräteprozessen.",
-            "Zusammenarbeit mit interdisziplinären Teams bei Integration, Tests, Fehleranalyse und iterativer Auslieferung von Vertical-Farming-Software."
+            "Integration von Diensten über REST und MQTT sowie Entwicklung Angular-basierter Benutzerfunktionen zur Verbindung von Daten- und Geräteprozessen.",
+            "Zusammenarbeit mit interdisziplinären Teams bei Integration, Tests, Fehleranalyse und schrittweiser Auslieferung von Software für die vertikale Landwirtschaft."
           ]
         ]
       ]
-    }
+    },
+    "role_de": "Entwickler für eingebettete Systeme"
   },
   {
     "id": "wipro",
@@ -367,24 +369,25 @@
         [
           "Enterprise-Anwendungsentwicklung",
           [
-            "Entwicklung von Java-Backend-Erweiterungen und Business-Object-Anpassungen für IBM Maximo und IBM TRIRIGA zur Unterstützung von Asset- und Arbeitsplatzmanagement.",
-            "Implementierung von Automatisierungs- und Integrationsroutinen zur Verbindung von Unternehmensanwendungen und Verbesserung von Geschäftsprozessen."
+            "Entwicklung von Java-Backend-Erweiterungen und Anpassungen von Geschäftsobjekten in IBM Maximo und IBM TRIRIGA für Anlagen- und Arbeitsplatzmanagement.",
+            "Implementierung von Automatisierungs- und Integrationsverfahren zur Verbindung von Unternehmensanwendungen und Verbesserung von Geschäftsprozessen."
           ]
         ],
         [
           "Datenmigration und Systemintegration",
           [
-            "Mitarbeit an Migrationen mit IBM Cloud Pak for Data sowie an der Integration von Unternehmensdaten.",
-            "Arbeit mit REST-Schnittstellen, Datenbankabfragen und Datenverarbeitungsroutinen zur Unterstützung der Anwendungsintegration und operativer Abläufe."
+            "Mitarbeit an Datenmigrationen mit IBM Cloud Pak for Data sowie an der Integration von Unternehmensdaten.",
+            "Arbeit mit REST-Schnittstellen, Datenbankabfragen und Datenverarbeitungsverfahren zur Unterstützung der Anwendungsintegration und betrieblicher Abläufe."
           ]
         ],
         [
           "Tests, Fehleranalyse und Auslieferung",
           [
-            "Unterstützung von Funktionstests, Debugging und Fehlerbehebung bei Änderungen an Unternehmensanwendungen; Zusammenarbeit mit Projektbeteiligten zur Verbesserung der Verarbeitungseffizienz."
+            "Unterstützung von Funktionstests, Fehlersuche und Fehlerbehebung bei Änderungen an Unternehmensanwendungen; Zusammenarbeit mit Projektbeteiligten zur Verbesserung der Verarbeitungseffizienz."
           ]
         ]
       ]
-    }
+    },
+    "role_de": "Projektingenieur / Full-Stack-Entwickler"
   }
 ]

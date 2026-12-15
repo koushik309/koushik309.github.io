@@ -34,8 +34,8 @@ for lang, prefix, required in (
         for index, page in enumerate(doc, 1):
             page.get_pixmap(matrix=fitz.Matrix(1.1, 1.1)).save(OUT / f"{lang}-page-{index}.png")
     normalized = " ".join(" ".join(fragments).split())
-    for value in (*required, "Koushik Varma", "DevOps and Automation Engineer",
-                  "Embedded Software Developer", "Project Engineer / Full Stack Developer",
+    roles = ("DevOps and Automation Engineer", "Embedded Software Developer", "Project Engineer / Full Stack Developer") if lang == "en" else ("DevOps- und Automatisierungsingenieur", "Entwickler für eingebettete Systeme", "Projektingenieur / Full-Stack-Entwickler")
+    for value in (*required, *roles, "Koushik Varma",
                   "Larsen & Toubro Technology Services", "Philips Medical Systems", "Innofarming",
                   "Wipro", "Vardhaman College of Engineering", "RAG", "koushikvarmaa0309@gmail.com"):
         assert value in normalized, (lang, value)
@@ -43,6 +43,11 @@ for lang, prefix, required in (
         assert label in normalized, (lang, label)
     assert {"https://github.com/koushik309", "https://www.linkedin.com/in/koushik-varma-chittari-vuddanti", "https://koushik309.github.io"} <= uri_links, (lang, uri_links)
     assert ("German: B2–C1 (CEFR)" if lang == "en" else "Deutsch: B2–C1 (GER)") in normalized, lang
+    if lang == "de":
+        for value in ("Modulare Architektur", "Verteilte Dienste", "Modultests", "Fortgeschrittenes SQL", "Vektordatenbanken", "Bildklassifikation", "ROS-ADAS – Spurerkennung und Bremssimulation"):
+            assert value in normalized, (lang, value)
+        for value in ("DevOps and Automation Engineer", "Embedded Software Developer", "Project Engineer / Full Stack Developer", "Modular architecture", "Unit testing", "Vector databases", "Lane Detection & Braking Simulation"):
+            assert value not in normalized, (lang, value)
     # Headings remain in reading order and each page contains actual text.
     heading_positions = [normalized.index(value) for value in required]
     assert heading_positions == sorted(heading_positions), lang

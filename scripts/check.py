@@ -60,6 +60,9 @@ assert len(resume_versions)==1
 resume_version=next(iter(resume_versions))
 experience=json.loads((S.parent/'experience.json').read_text(encoding='utf8'))
 education=json.loads((S.parent/'education.json').read_text(encoding='utf8'))
+skills=json.loads((S.parent/'skills.json').read_text(encoding='utf8'))
+assert all(item.get('role_de') for item in experience)
+assert all(len(item['skills'])==len(item.get('skills_de',[])) for item in skills)
 for lang,prefix in (('en',''),('de','de/')):
  path=S/prefix/'resume.html'
  p=pages[path.resolve()]
@@ -80,6 +83,17 @@ for lang,prefix in (('en',''),('de','de/')):
   assert f'id="resume-link-{key}" href="{href}">{label}</a>' in resume_html,path
  assert ('German: B2–C1 (CEFR)' if lang=='en' else 'Deutsch: B2–C1 (GER)') in resume_html,path
  assert 'B1 (Goethe)' not in resume_html,path
+ if lang=='de':
+  assert all(f'<h3>{item["role_de"]}</h3>' in resume_html for item in experience),path
+  assert all(f'<h3>{item["role"]}</h3>' not in resume_html for item in experience),path
+  for term in ('Modulare Architektur','Verteilte Dienste','Modultests','Fortgeschrittenes SQL','Vektordatenbanken','Hardware-Sicherheitsmodule (HSM)','Technische Entwurfsentscheidungen','Bildklassifikation','Spurerkennung'):
+   assert term in resume_html,(path,term)
+  assert all(term not in resume_html for term in ('Modular architecture','Distributed services','Unit testing','Advanced SQL','Vector databases','Technical design decisions','Image classification','Lane Detection &amp; Braking Simulation')),path
+  for item in projects:
+   if item.get('name_de') and item['status'] not in ('planned','closed'):
+    assert item['name_de'] in resume_html,path
+ else:
+  assert all(f'<h3>{item["role"]}</h3>' in resume_html for item in experience),path
  print(f'Validated complete language-specific resume and photo policy: {lang}')
 for f,p in pages.items():
  for ref in p.refs:

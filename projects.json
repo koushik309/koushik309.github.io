@@ -66,14 +66,15 @@
       "next": "Completed simulation scope. The repository retains the documented C++ and Python implementations, passing Gazebo workflows and recorded validation evidence. Additional scenarios would be a separate future extension."
     },
     "de": {
-      "summary": "ROS-2- und Gazebo-Harmonic-Simulation zur kamerabasierten Spurerkennung, LiDAR-Abstandswarnung und abstandsabhängigen Stoppsteuerung. C++ und Python wurden mit realen Simulationssensordaten validiert.",
+      "summary": "Simulation mit ROS 2 und Gazebo Harmonic zur kamerabasierten Spurerkennung, LiDAR-Abstandswarnung und abstandsabhängigen Stoppsteuerung. C++ und Python wurden mit tatsächlichen Simulationssensordaten validiert.",
       "problem": "Eine reproduzierbare Fahrerassistenz-Simulation mit vollständiger lokaler Straßenszene, Kamera, LiDAR und messbarem Fahr- und Stoppverhalten entwickeln. Grundlage ist die ursprüngliche Open-Source-Demo von Viplav Setia.",
       "approach": "Kamerabilder werden über die ROS/Gazebo-Bridge übertragen. Helle Fahrbahnmarkierungen werden ausgewählt und mittels Graustufen, Glättung, Canny-Kanten, ROI-Maske, Hough-Transformation und Linienanpassung verarbeitet. Vorwärtsgerichtete LiDAR-Scans liefern Abstandsdaten für Warnung, Stoppentscheidung und Geschwindigkeitsfreigabe. Bei nahen Hindernissen, ungültigen oder veralteten Abstandsdaten und abgelaufenen Fahrbefehlen wird die Bewegung blockiert. Sieben lokale Modelle und eine Welt sind ohne externe Modell-Downloads verfügbar.",
       "quality": "Am 12. Dezember 2026 bestanden beide Implementierungen (C++ und Python) die Gazebo-Harmonic-Integrationstests einschließlich SDF-Validierung sowie Kamera-, LiDAR-, Spur-, Fahr- und Stopptests. Python-Messwerte: 21/21 untersuchte Bildzeilen je Spurseite korrekt ausgerichtet; 95. Perzentil des Ausrichtungsfehlers links 0,5 px, rechts 2,5 px. Bei 4,500 m erschien die Warnung ohne Stoppanforderung. Die Stoppzone wurde bei 3,406 m erkannt. Während einer simulierten Sekunde blieben trotz fortgesetzter Fahranforderungen alle 48 Antriebsbefehle bei null; Odometrieverschiebung 0,000 m. Die Ergebnisse gelten für ein kontrolliertes gerades Straßenszenario, nicht für den realen Straßenverkehr. Keine automatische Lenkung oder Objektklassifizierung.",
       "next": "Simulationsumfang abgeschlossen. Das Repository enthält die dokumentierten C++- und Python-Implementierungen, erfolgreichen Gazebo-Workflows und Validierungsnachweise. Weitere Szenarien wären eine separate Erweiterung."
     },
     "repo": "ROS-ADAS",
-    "private": true
+    "private": true,
+    "name_de": "ROS-ADAS – Spurerkennung und Bremssimulation"
   },
   {
     "id": "ros2-validation",
@@ -186,12 +187,13 @@
       "next": "Completed project scope; retained as a reference for future engineering work."
     },
     "de": {
-      "summary": "Containerbasierte Simulation eines Health-Check-Clients und eines Support-Tool-Servers.",
+      "summary": "Containerbasierte Simulation eines Clients zur Zustandsprüfung und eines Servers für Diagnosewerkzeuge.",
       "problem": "Ein vernetztes Monitoring-System in einer kontrollierten Umgebung nachbilden.",
       "approach": "Docker Compose verbindet zwei simulierte Systeme: einen konfigurierbaren Flask-Endpunkt und einen Python-Client.",
       "quality": "Das öffentliche README dokumentiert Komponenten und Konfiguration. Aussagen zu produktiver Zuverlässigkeit oder Testabdeckung werden nicht getroffen.",
       "next": "Projektumfang abgeschlossen; bleibt als Referenz für zukünftige Engineering-Projekte erhalten."
-    }
+    },
+    "name_de": "Simulator zur Dienstzustandsüberwachung"
   },
   {
     "id": "local-ai",
@@ -253,7 +255,8 @@
       "approach": "Definierte Ports prüfen, zugehörige Prozesse identifizieren und HTTP-Antworten analysieren.",
       "quality": "README dokumentiert konfigurierbare Portlisten und Plattformanforderungen. Für alle Funktionen können Administratorrechte erforderlich sein.",
       "next": "Projektumfang abgeschlossen; bleibt als Referenz für zukünftige Engineering-Projekte erhalten."
-    }
+    },
+    "name_de": "API-Port-Erkennung"
   },
   {
     "id": "pytest-automation",
@@ -339,12 +342,13 @@
       "next": "Establish a reproducible baseline, then implement and test fault-aware estimation and short-term dead reckoning."
     },
     "de": {
-      "summary": "Geplante Erweiterung eines bestehenden Multicopter-Navigationsprojekts in Simulationen mit fehlerhaften Sensoren und GPS-Ausfällen.",
+      "summary": "Simulationsbasierte Erweiterung eines Multikopter-Navigationsprojekts mit Schwerpunkt auf beeinträchtigten Sensoren und GPS-Ausfällen.",
       "problem": "Fehlende, verrauschte oder widersprüchliche Messungen können die Navigation beeinträchtigen. Koppelnavigation allein führt zu zunehmendem Drift.",
       "approach": "Ein vorhandenes Koaxial- oder Quadrotor-Simulationsmodell nutzen. Zeitgestempelte IMU-, GNSS-, Barometer-, Odometrie- und optionale LiDAR-Daten mit Zustandsschätzung, Sensorüberwachung und kontrolliertem Fallback kombinieren. Ausfälle und Erholung simulieren und mit Referenzdaten vergleichen.",
       "quality": "Vorhandener Code ist kein Nachweis einer abgeschlossenen Systemnavigation. Geplant sind künstliche Sensorfehler, Positionsfehler, Unsicherheit und Erholungsmetriken. Nur Simulation.",
       "next": "Reproduzierbare Basis schaffen und anschließend fehlerbewusste Zustandsschätzung sowie kurzfristige Koppelnavigation testen."
-    }
+    },
+    "name_de": "Adaptive Multikopter-Navigation"
   },
   {
     "id": "underwater-navigation",

@@ -26,6 +26,21 @@
     "evidence": [
       "philips",
       "innofarming"
+    ],
+    "skills_de": [
+      "GitHub Actions",
+      "Jenkins",
+      "GitLab",
+      "Gerrit",
+      "Bazel",
+      "CMake",
+      "Artifactory",
+      "Git",
+      "Wiederverwendbare Arbeitsabläufe",
+      "Build-Automatisierung",
+      "Artefaktverwaltung",
+      "Automatisierte Softwarefreigaben",
+      "Qualitätsprüfungen"
     ]
   },
   {
@@ -51,6 +66,17 @@
     "evidence": [
       "philips",
       "innofarming"
+    ],
+    "skills_de": [
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Ansible",
+      "AWS Lambda",
+      "Amazon Redshift",
+      "QEMU",
+      "VMware",
+      "Azure-Grundkenntnisse"
     ]
   },
   {
@@ -80,7 +106,21 @@
       "philips",
       "innofarming"
     ],
-    "project": "pytest-automation"
+    "project": "pytest-automation",
+    "skills_de": [
+      "pytest",
+      "pytest-bdd",
+      "Gherkin",
+      "Modultests",
+      "Integrationstests",
+      "Systemtests",
+      "Regressionstests",
+      "Blackbox-Tests",
+      "Whitebox-Tests",
+      "Hardwarenahe Validierung",
+      "Testberichte",
+      "JUnit XML"
+    ]
   },
   {
     "id": "programming",
@@ -108,6 +148,19 @@
       "philips",
       "innofarming",
       "wipro"
+    ],
+    "skills_de": [
+      "Python",
+      "Java",
+      "C",
+      "C++",
+      "Bash",
+      "SQL",
+      "Modulare Architektur",
+      "Objektorientierte Programmierung",
+      "Komponentenverantwortung",
+      "Technischer Entwurf",
+      "Fehlersuche"
     ]
   },
   {
@@ -136,6 +189,19 @@
       "philips",
       "innofarming",
       "wipro"
+    ],
+    "skills_de": [
+      "REST",
+      "gRPC",
+      "MQTT",
+      "HTTP",
+      "JSON",
+      "Verteilte Dienste",
+      "Dienstintegration",
+      "Gerätetelemetrie",
+      "IBM Maximo",
+      "IBM TRIRIGA",
+      "IBM Cloud Pak for Data"
     ]
   },
   {
@@ -170,7 +236,26 @@
       "philips",
       "innofarming"
     ],
-    "project": "plant-cutting-robot"
+    "project": "plant-cutting-robot",
+    "skills_de": [
+      "Raspberry Pi",
+      "Arm- und Motorsteuerung",
+      "Embedded Linux",
+      "Yocto",
+      "BSP",
+      "BitBake-Rezepte",
+      "Kernel-Konfiguration",
+      "Gerätebäume",
+      "Gerätetreiber",
+      "ESP32",
+      "Arduino",
+      "FreeRTOS",
+      "UART",
+      "SPI",
+      "I²C",
+      "AMD-Xilinx Kria KV260",
+      "Vitis"
+    ]
   },
   {
     "id": "robotics",
@@ -196,7 +281,21 @@
       "de": "Wahrnehmung, abstandsabhängiges Stoppen und reproduzierbare Sensortests in Simulationen."
     },
     "evidence": [],
-    "project": "adas"
+    "project": "adas",
+    "skills_de": [
+      "ROS",
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "LiDAR",
+      "Kamerabildverarbeitung",
+      "Sensorschnittstellen",
+      "Spurerkennung",
+      "Hough-Transformation",
+      "Geschwindigkeitsfreigabe",
+      "Tests mit synthetischen Sensordaten",
+      "rosbag2",
+      "SDF"
+    ]
   },
   {
     "id": "data",
@@ -220,6 +319,16 @@
     "evidence": [
       "philips",
       "innofarming"
+    ],
+    "skills_de": [
+      "Fortgeschrittenes SQL",
+      "ETL/ELT",
+      "Data-Warehouse-Systeme",
+      "Databricks",
+      "PySpark",
+      "Bilddatenpipelines",
+      "Sensordatenverarbeitung",
+      "Protokollanalyse"
     ]
   },
   {
@@ -248,7 +357,20 @@
       "philips",
       "innofarming"
     ],
-    "project": "resnet"
+    "project": "resnet",
+    "skills_de": [
+      "OpenCV",
+      "NumPy",
+      "PyTorch",
+      "torchvision",
+      "ResNet",
+      "Bildklassifikation",
+      "Objekterkennung",
+      "Segmentierung",
+      "Bilddatenaugmentation",
+      "Signalanalyse",
+      "NeuroKit2"
+    ]
   },
   {
     "id": "ai",
@@ -271,6 +393,15 @@
     "evidence": [
       "philips",
       "innofarming"
+    ],
+    "skills_de": [
+      "Abrufgestützte Generierung (RAG)",
+      "Vektordatenbanken",
+      "KI-Agenten",
+      "Claude Code",
+      "GitHub Copilot",
+      "Protokollanalyse",
+      "Datenabrufverfahren"
     ]
   },
   {
@@ -300,7 +431,21 @@
       "philips",
       "innofarming"
     ],
-    "project": "api-port-detector"
+    "project": "api-port-detector",
+    "skills_de": [
+      "Prometheus",
+      "Grafana",
+      "Linux",
+      "Windows",
+      "TCP/IP",
+      "DNS",
+      "SSH",
+      "curl",
+      "Wireshark",
+      "Ursachenanalyse",
+      "Dienstdiagnose",
+      "Systemüberwachung"
+    ]
   },
   {
     "id": "security",
@@ -324,6 +469,16 @@
     "evidence": [
       "philips",
       "innofarming"
+    ],
+    "skills_de": [
+      "PKI",
+      "Zertifizierungsstellen (CA)",
+      "Hardware-Sicherheitsmodule (HSM)",
+      "TLS/HTTPS",
+      "Digitale Zertifikate",
+      "Softwarelizenzierung",
+      "Berechtigungen",
+      "Umgang mit Zugangsdaten"
     ]
   },
   {
@@ -350,7 +505,19 @@
     "evidence": [
       "innofarming"
     ],
-    "project": "localmedia"
+    "project": "localmedia",
+    "skills_de": [
+      "Angular",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Android",
+      "Room",
+      "Medienwiedergabe",
+      "Hintergrundaufgaben",
+      "PDF-Verarbeitung"
+    ]
   },
   {
     "id": "leadership",
@@ -374,7 +541,15 @@
       "philips",
       "innofarming",
       "wipro"
+    ],
+    "skills_de": [
+      "Ganzheitliche Komponentenverantwortung",
+      "Technische Entwurfsentscheidungen",
+      "Betreuung von Nachwuchsentwicklern",
+      "Codeüberprüfungen",
+      "Teamübergreifende Zusammenarbeit",
+      "Technische Dokumentation",
+      "Fehlerbehebung"
     ]
   }
 ]
-
