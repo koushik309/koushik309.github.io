@@ -1,0 +1,44 @@
+/* Text-first layout: no sidebar, icons, tables or background graphics. */
+*{box-sizing:border-box}
+html{background:#eef1f4;color:#18202a;font-family:Arial,"Helvetica Neue",sans-serif}
+body{margin:0}
+.resume-toolbar{max-width:210mm;margin:16px auto;display:flex;align-items:center;gap:16px;padding:0 12px;flex-wrap:wrap;font:14px Arial,sans-serif}
+.resume-toolbar a{color:#174a79}
+.resume-toolbar button{margin-left:auto;background:#174a79;color:#fff;border:0;border-radius:5px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer}
+.resume-toolbar button:focus-visible,.resume-toolbar a:focus-visible{outline:2px solid #174a79;outline-offset:3px}
+.resume{background:#fff;width:210mm;max-width:100%;min-height:297mm;margin:0 auto 20px;padding:12mm 15mm;box-shadow:0 2px 12px #14243422;font-size:10.25pt;line-height:1.28}
+.resume-header{position:relative;margin:0 0 4mm;min-height:0}
+.resume-header.with-portrait{padding-right:33mm;min-height:32mm}
+.resume-portrait{position:absolute;right:0;top:0;width:29mm;height:auto;max-height:32mm;object-fit:contain}
+.resume h1{font-size:21pt;line-height:1.12;margin:0 0 1mm;font-weight:700;letter-spacing:-.25pt}
+.resume-headline{font-size:12pt;font-weight:600;margin:0 0 2mm}
+.resume-contact{font-size:9pt;line-height:1.25;overflow-wrap:anywhere;margin:.8mm 0}
+.resume a{color:inherit;text-decoration:none}
+.resume a:hover{text-decoration:underline}
+.resume section{margin:3mm 0 0}
+.resume h2{font-size:12pt;line-height:1.2;border-bottom:.5pt solid #626b74;padding:0 0 1mm;margin:0 0 1.7mm;font-weight:700;break-after:avoid}
+.resume h3{font-size:10.8pt;line-height:1.22;margin:1.6mm 0 .4mm;font-weight:700;break-after:avoid}
+.resume p{margin:0 0 1mm;orphans:3;widows:3}
+.resume p.role-meta{font-size:9.4pt;font-weight:600;break-after:avoid;margin-bottom:.7mm}
+.resume p.resume-achievement{font-size:9.4pt;break-after:avoid;margin-bottom:.6mm}
+.resume ul{list-style:disc;margin:.8mm 0 1.6mm;padding-left:4.4mm}
+.resume li{margin:0 0 .6mm;break-inside:avoid;orphans:2;widows:2}
+.resume-degree{break-inside:avoid;margin-bottom:1.4mm}
+#resume-skills p{break-inside:avoid;margin-bottom:.8mm}
+#resume-languages{break-inside:avoid}
+@media(max-width:620px){
+  .resume-toolbar{padding:8px 14px;margin:0}
+  .resume{width:auto;min-height:0;padding:16px;box-shadow:none;margin:0}
+  .resume-header.with-portrait{padding-right:100px;min-height:90px}
+  .resume-portrait{width:82px;height:auto;max-height:none}
+}
+@page{size:A4;margin:12mm 15mm}
+@media print{
+  html,body{background:#fff;color:#000;margin:0}
+  .resume-toolbar{display:none!important}
+  .resume{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-shadow:none}
+  .resume-header.with-portrait{padding-right:33mm;min-height:32mm}
+  .resume-portrait{width:29mm;height:auto;max-height:32mm}
+  .resume a{color:#000;text-decoration:none}
+  .resume h2{border-bottom-color:#777}
+}

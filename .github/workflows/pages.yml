@@ -28,6 +28,21 @@ jobs:
           PORTFOLIO_METADATA_TOKEN: ${{ secrets.PORTFOLIO_METADATA_TOKEN }}
       - run: python scripts/test_project_status.py
       - run: python scripts/check.py
+      - run: node scripts/test_resume_print.js
+      - name: Validate printable résumé PDFs
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdfimages >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          python scripts/test_resume_print.py
+      - name: Retain print QA on code changes
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-print-qa
+          path: resume-print-qa/
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -59,6 +74,16 @@ jobs:
                grep -Fq 'mailto:koushikvarmaa0309@gmail.com' /tmp/portfolio-de.html &&
                grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-en.html &&
                grep -Fq 'id="linkedin-contact" href="https://www.linkedin.com/in/koushik-varma-chittari-vuddanti/"' /tmp/portfolio-de.html &&
+               grep -Fq 'id="print-profile" href="resume.html?print=1"' /tmp/portfolio-en.html &&
+               grep -Fq 'id="print-profile" href="resume.html?print=1"' /tmp/portfolio-de.html &&
+               curl -fsSL --max-time 20 "$base/resume.html?v=$GITHUB_SHA" -o /tmp/resume-en.html &&
+               curl -fsSL --max-time 20 "$base/de/resume.html?v=$GITHUB_SHA" -o /tmp/resume-de.html &&
+               grep -Fq 'Professional Experience' /tmp/resume-en.html &&
+               grep -Fq 'Berufserfahrung' /tmp/resume-de.html &&
+               ! grep -Fq '<img ' /tmp/resume-en.html &&
+               grep -Fq 'src="../assets/resume-portrait.jpg"' /tmp/resume-de.html &&
+               curl -fsSL --max-time 20 "$base/assets/resume-portrait.jpg?v=$GITHUB_SHA" -o /tmp/resume-portrait.jpg &&
+               test -s /tmp/resume-portrait.jpg &&
                grep -Fq 'id="engineering-projects"' /tmp/portfolio-en.html &&
                grep -Fq 'id="engineering-projects"' /tmp/portfolio-de.html &&
                ! grep -Fq 'data-filter="planned"' /tmp/portfolio-en.html &&

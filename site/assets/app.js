@@ -1,6 +1,5 @@
 (() => {
   const root = document.documentElement;
-  document.querySelector("#print-profile")?.addEventListener("click",()=>window.print());
   const theme = document.querySelector('[data-theme-toggle]');
   function apply(value) { root.dataset.theme = value; if(theme){theme.textContent=value==='dark'?'☀':'☾';theme.setAttribute('aria-pressed',String(value==='light'));} }
   let saved; try { saved=localStorage.getItem('portfolio-theme'); } catch(_){}

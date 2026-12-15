@@ -33,3 +33,8 @@ GitHub Pages settings: Source = GitHub Actions. If needed, manually run the Veri
 - When live verification is unavailable, the build uses an explicitly approved historical activity snapshot, if present, at its original check time rather than advancing its clock; otherwise it preserves the curated base state. The previously recorded LocalMedia snapshot is historical, not live. Activity status is not a diagnosis of defects or a completion claim.
 - Adaptive Copter Navigation's curated status has been switched to active based on verified development work, so it does not revert to Planned if private access is temporarily unavailable.
 - Run `python scripts/test_project_status.py` to test the five-day boundary, planned activation, resumed activity, terminal states, missing metadata, timezones and multiple branches.
+
+## Printable résumé
+
+The homepage print link opens the same-language résumé (resume.html or de/resume.html) and opens the browser print dialog once. Both pages are generated from the shared public experience, education, skills and project data, with single-column A4 print styling, selectable text, and conventional résumé headings. The German résumé includes the previously supplied professional portrait; the English résumé contains no image. Only public contact details are used, and résumé pages are marked noindex. The user can choose Save as PDF in the print dialog. Use the résumé preview's Print / Save as PDF button to print again. The main portfolio layout is unchanged.
+The build also validates both print flows and renders test PDFs with Chrome in CI; their selectable text, heading order, and German-only photo policy are checked before deployment.
