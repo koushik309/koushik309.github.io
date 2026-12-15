@@ -1,9 +1,9 @@
 """Render the two A4 résumés in headless Chrome and verify ATS-readable PDFs."""
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
+import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "resume-print-qa"
@@ -25,8 +25,14 @@ for lang, prefix, required in (
                  f"--user-data-dir={profile}", "--no-pdf-header-footer",
                  f"--print-to-pdf={pdf}", (ROOT / "site" / prefix / "resume.html").as_uri()])
     assert pdf.exists() and pdf.stat().st_size > 0, lang
-    raw = command(["pdftotext", "-layout", str(pdf), "-"])
-    normalized = " ".join(raw.split())
+    with fitz.open(pdf) as doc:
+        fragments = [page.get_text() for page in doc]
+        page_sizes = [(page.rect.width, page.rect.height) for page in doc]
+        image_count = sum(len(page.get_images(full=True)) for page in doc)
+        pages = len(doc)
+        for index, page in enumerate(doc, 1):
+            page.get_pixmap(matrix=fitz.Matrix(1.1, 1.1)).save(OUT / f"{lang}-page-{index}.png")
+    normalized = " ".join(" ".join(fragments).split())
     for value in (*required, "Koushik Varma", "DevOps and Automation Engineer",
                   "Embedded Software Developer", "Project Engineer / Full Stack Developer",
                   "Larsen & Toubro Technology Services", "Philips Medical Systems", "Innofarming",
@@ -35,14 +41,10 @@ for lang, prefix, required in (
     # Headings remain in reading order and each page contains actual text.
     heading_positions = [normalized.index(value) for value in required]
     assert heading_positions == sorted(heading_positions), lang
-    fragments = [page for page in raw.split("\f") if page.strip()]
     page_words = [len(page.split()) for page in fragments]
     print(f"{lang} text words per printed page: {page_words}", flush=True)
     assert all(words > 12 for words in page_words), (lang, "empty or orphan page", page_words)
-    images = command(["pdfimages", "-list", str(pdf)])
-    image_rows = [line for line in images.splitlines() if re.match(r"\s*\d+\s+\d+\s+image\b", line)]
-    assert len(image_rows) == (1 if lang == "de" else 0), (lang, images)
-    info = command(["pdfinfo", str(pdf)])
-    pages = int(re.search(r"^Pages:\s*(\d+)", info, re.M).group(1))
+    assert image_count == (1 if lang == "de" else 0), (lang, image_count)
     assert pages == len(fragments), (lang, "blank page")
-    print(f"Verified {lang}: {pages} A4 PDF page(s), {len(normalized.split())} selectable words, {len(image_rows)} photograph(s)")
+    assert all(abs(w - 595.28) < 2 and abs(h - 841.89) < 2 for w, h in page_sizes), (lang, page_sizes)
+    print(f"Verified {lang}: {pages} A4 PDF page(s), {len(normalized.split())} selectable words, {image_count} photograph(s)")

@@ -31,10 +31,7 @@ jobs:
       - run: node scripts/test_resume_print.js
       - name: Validate printable résumé PDFs
         run: |
-          if ! command -v pdftotext >/dev/null || ! command -v pdfimages >/dev/null || ! command -v pdfinfo >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y poppler-utils
-          fi
+          python -m pip install --disable-pip-version-check "PyMuPDF==1.26.6"
           python scripts/test_resume_print.py
       - name: Retain print QA on code changes
         if: always() && github.event_name == 'push'
