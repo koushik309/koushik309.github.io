@@ -45,3 +45,9 @@ body{margin:0}
 
 /* Keep the compact contact labels visibly clickable, including on printed PDFs. */
 .resume .resume-contact a{text-decoration:underline;text-underline-offset:1px}
+
+/* German compound words need slightly more room; preserve the same type size. */
+html[lang="de"] .resume{line-height:1.19}
+html[lang="de"] .resume li{margin-bottom:.25mm}
+html[lang="de"] .resume section{margin-top:2.2mm}
+html[lang="de"] .resume #resume-skills p{margin-bottom:.55mm}
