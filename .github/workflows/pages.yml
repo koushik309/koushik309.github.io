@@ -37,12 +37,13 @@ jobs:
           fi
           python scripts/test_resume_print.py
       - name: Retain print QA on code changes
-        if: github.event_name == 'push'
+        if: always() && github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: resume-print-qa
           path: resume-print-qa/
           retention-days: 1
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -36,7 +36,9 @@ for lang, prefix, required in (
     heading_positions = [normalized.index(value) for value in required]
     assert heading_positions == sorted(heading_positions), lang
     fragments = [page for page in raw.split("\f") if page.strip()]
-    assert all(len(page.split()) > 12 for page in fragments), (lang, "empty or orphan page")
+    page_words = [len(page.split()) for page in fragments]
+    print(f"{lang} text words per printed page: {page_words}", flush=True)
+    assert all(words > 12 for words in page_words), (lang, "empty or orphan page", page_words)
     images = command(["pdfimages", "-list", str(pdf)])
     image_rows = [line for line in images.splitlines() if re.match(r"\s*\d+\s+\d+\s+image\b", line)]
     assert len(image_rows) == (1 if lang == "de" else 0), (lang, images)
